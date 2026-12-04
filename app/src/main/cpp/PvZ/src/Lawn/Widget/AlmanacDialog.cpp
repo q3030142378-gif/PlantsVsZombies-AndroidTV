@@ -49,8 +49,8 @@ namespace {
 
 GameButton *gAlmanacBackButton;
 GameButton *gAlmanacCloseButton;
-Sexy::ButtonWidget *gZombiePrevButton;
-Sexy::ButtonWidget *gZombieNextButton;
+NewLawnButton *gZombiePrevButton;
+NewLawnButton *gZombieNextButton;
 int gZombiePage = 0;
 
 constexpr ZombieType kPage2Zombies[] = {
