@@ -50,6 +50,8 @@ private:
     enum {
         ALMANAC_BUTTON_BACK = 110,
         ALMANAC_BUTTON_CLOSE = 111,
+        ALMANAC_BUTTON_ZOMBIE_PREV = 112,
+        ALMANAC_BUTTON_ZOMBIE_NEXT = 113,
     };
 
 public:
