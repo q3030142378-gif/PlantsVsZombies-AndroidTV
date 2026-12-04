@@ -49,6 +49,66 @@ namespace {
 
 GameButton *gAlmanacBackButton;
 GameButton *gAlmanacCloseButton;
+Sexy::ButtonWidget *gZombiePrevButton;
+Sexy::ButtonWidget *gZombieNextButton;
+int gZombiePage = 0;
+
+constexpr ZombieType kPage2Zombies[] = {
+    ZombieType::ZOMBIE_REDEYE_GARGANTUAR,
+    ZombieType::ZOMBIE_PEA_HEAD,
+    ZombieType::ZOMBIE_WALLNUT_HEAD,
+    ZombieType::ZOMBIE_JALAPENO_HEAD,
+    ZombieType::ZOMBIE_GATLING_HEAD,
+    ZombieType::ZOMBIE_SQUASH_HEAD,
+    ZombieType::ZOMBIE_TALLNUT_HEAD,
+    ZombieType::ZOMBIE_GIGA_FOOTBALL,
+    ZombieType::ZOMBIE_SUPER_FAN_IMP,
+};
+constexpr int NUM_PAGE2_ZOMBIES = sizeof(kPage2Zombies) / sizeof(kPage2Zombies[0]);
+
+inline void GetPage2ZombiePosition(int index, int &x, int &y) {
+    x = 22 + 85 * (index % 5);
+    y = 86 + 80 * (index / 5);
+}
+
+inline bool IsPage2Zombie(ZombieType theZombieType) {
+    for (int i = 0; i < NUM_PAGE2_ZOMBIES; ++i) {
+        if (kPage2Zombies[i] == theZombieType) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void UpdateZombiePageButtons(AlmanacPage thePage) {
+    bool show = (thePage == AlmanacPage::ALMANAC_PAGE_ZOMBIES);
+    if (gZombiePrevButton != nullptr) {
+        if (show) {
+            int w = Sexy::IMAGE_STORE_PREVBUTTON->GetWidth();
+            int h = Sexy::IMAGE_STORE_PREVBUTTON->GetHeight();
+            gZombiePrevButton->Resize(34, 505, w, h);
+            gZombiePrevButton->SetVisible(true);
+            gZombiePrevButton->SetDisabled(gZombiePage == 0);
+        } else {
+            gZombiePrevButton->Resize(0, 0, 0, 0);
+            gZombiePrevButton->SetVisible(false);
+            gZombiePrevButton->SetDisabled(true);
+        }
+    }
+    if (gZombieNextButton != nullptr) {
+        if (show) {
+            int w = Sexy::IMAGE_STORE_NEXTBUTTON->GetWidth();
+            int h = Sexy::IMAGE_STORE_NEXTBUTTON->GetHeight();
+            gZombieNextButton->Resize(348, 505, w, h);
+            gZombieNextButton->SetVisible(true);
+            gZombieNextButton->SetDisabled(gZombiePage == 1);
+        } else {
+            gZombieNextButton->Resize(0, 0, 0, 0);
+            gZombieNextButton->SetVisible(false);
+            gZombieNextButton->SetDisabled(true);
+        }
+    }
+}
 
 int gAlmanacDialogTouchDownY;
 bool gTouchDownInTextRect;
@@ -69,6 +129,19 @@ void AlmanacDialog::_constructor(LawnApp *theApp) {
     gAlmanacCloseButton = MakeButton(ALMANAC_BUTTON_CLOSE, this, this, "[CLOSE]");
     gAlmanacCloseButton->Resize(ALMANAC_BUTTON_CLOSE_X, ALMANAC_BUTTON_CLOSE_Y, ALMANAC_BUTTON_WIDTH, ALMANAC_BUTTON_HEIGHT);
 
+    gZombiePage = 0;
+    gZombiePrevButton = MakeNewButton(ALMANAC_BUTTON_ZOMBIE_PREV, this, this, "", nullptr, Sexy::IMAGE_STORE_PREVBUTTON, Sexy::IMAGE_STORE_PREVBUTTONHIGHLIGHT, Sexy::IMAGE_STORE_PREVBUTTONHIGHLIGHT);
+    gZombiePrevButton->mDisabledImage = Sexy::IMAGE_STORE_PREVBUTTONDISABLED;
+    gZombiePrevButton->Resize(0, 0, 0, 0);
+    gZombiePrevButton->SetVisible(false);
+    gZombiePrevButton->SetDisabled(true);
+
+    gZombieNextButton = MakeNewButton(ALMANAC_BUTTON_ZOMBIE_NEXT, this, this, "", nullptr, Sexy::IMAGE_STORE_NEXTBUTTON, Sexy::IMAGE_STORE_NEXTBUTTONHIGHLIGHT, Sexy::IMAGE_STORE_NEXTBUTTONHIGHLIGHT);
+    gZombieNextButton->mDisabledImage = Sexy::IMAGE_STORE_NEXTBUTTONDISABLED;
+    gZombieNextButton->Resize(0, 0, 0, 0);
+    gZombieNextButton->SetVisible(false);
+    gZombieNextButton->SetDisabled(true);
+
 
     // 为泳池背景加入PoolEffect。这里挖空背景图，挖出一块透明方形
     Sexy::Image *gPlantBackImage = Sexy::IMAGE_ALMANAC_PLANTBACK;
@@ -82,8 +155,12 @@ void AlmanacDialog::_destructor() {
 
     gAlmanacBackButton->~GameButton();
     gAlmanacCloseButton->~GameButton();
+    delete gZombiePrevButton;
+    delete gZombieNextButton;
     gAlmanacBackButton = nullptr;
     gAlmanacCloseButton = nullptr;
+    gZombiePrevButton = nullptr;
+    gZombieNextButton = nullptr;
 }
 
 void AlmanacDialog::AddedToManager(Sexy::WidgetManager *theWidgetManager) {
@@ -91,9 +168,13 @@ void AlmanacDialog::AddedToManager(Sexy::WidgetManager *theWidgetManager) {
 
     AddWidget(gAlmanacBackButton);
     AddWidget(gAlmanacCloseButton);
+    AddWidget(gZombiePrevButton);
+    AddWidget(gZombieNextButton);
 }
 
 void AlmanacDialog::RemovedFromManager(WidgetManager *theWidgetManager) {
+    RemoveWidget(gZombieNextButton);
+    RemoveWidget(gZombiePrevButton);
     RemoveWidget(gAlmanacCloseButton);
     RemoveWidget(gAlmanacBackButton);
 
@@ -124,6 +205,11 @@ void AlmanacDialog::SetPage(AlmanacPage thePage) {
         mZombieButton->Resize(487, 345, 210, 48);
     }
 
+    if (thePage == AlmanacPage::ALMANAC_PAGE_ZOMBIES) {
+        gZombiePage = 0;
+    }
+    UpdateZombiePageButtons(thePage);
+
     old_AlmanacDialog_SetPage(this, thePage);
 }
 
@@ -147,8 +233,20 @@ void AlmanacDialog::MouseDown(int x, int y, int theClickCount) {
         SetupPlant();
         mApp->PlaySample(Sexy::SOUND_TAP);
     }
-    ZombieType aZombieType = ZombieHitTest(x, y);
-    if (aZombieType != -1 && aZombieType != mSelectedZombie) {
+    ZombieType aZombieType = ZombieType::ZOMBIE_INVALID;
+    if (mOpenPage == AlmanacPage::ALMANAC_PAGE_ZOMBIES && gZombiePage == 1) {
+        for (int i = 0; i < NUM_PAGE2_ZOMBIES; ++i) {
+            int aPosX = 0, aPosY = 0;
+            GetPage2ZombiePosition(i, aPosX, aPosY);
+            if (Rect(aPosX, aPosY, 76, 76).Contains(x, y)) {
+                aZombieType = kPage2Zombies[i];
+                break;
+            }
+        }
+    } else {
+        aZombieType = ZombieHitTest(x, y);
+    }
+    if (aZombieType != ZombieType::ZOMBIE_INVALID && aZombieType != mSelectedZombie) {
         mSelectedZombie = aZombieType;
         SetupZombie();
         mApp->PlaySample(Sexy::SOUND_TAP);
@@ -196,6 +294,14 @@ void AlmanacDialog::ButtonDepress(int theId) {
         KeyDown(KeyCode::KEYCODE_ESCAPE);
     } else if (theId == ALMANAC_BUTTON_CLOSE) {
         mApp->KillAlmanacDialog();
+    } else if (theId == ALMANAC_BUTTON_ZOMBIE_PREV) {
+        gZombiePage = 0;
+        UpdateZombiePageButtons(mOpenPage);
+        mApp->PlaySample(Sexy::SOUND_TAP);
+    } else if (theId == ALMANAC_BUTTON_ZOMBIE_NEXT) {
+        gZombiePage = 1;
+        UpdateZombiePageButtons(mOpenPage);
+        mApp->PlaySample(Sexy::SOUND_TAP);
     }
 }
 
@@ -414,6 +520,9 @@ bool AlmanacDialog::ZombieHasSilhouette(ZombieType theZombieType) const {
 }
 
 bool AlmanacDialog::ZombieIsShown(ZombieType theZombieType) {
+    if (IsPage2Zombie(theZombieType)) {
+        return true;
+    }
     if (theZombieType < ZombieType::ZOMBIE_NORMAL || theZombieType > ZombieType::ZOMBIE_BOSS) {
         return false;
     }
@@ -460,10 +569,15 @@ void AlmanacDialog::DrawZombies(Graphics *g) {
     TodDrawString(g, "[SUBURBAN_ALMANAC_ZOMBIES]", BOARD_WIDTH / 2, aHeaderOffsetY + 42, Sexy::FONT_DWARVENTODCRAFT24, Color(0, 196, 0), DS_ALIGN_CENTER);
 
     ZombieType aSelectedZombie = mSelectedZombie;
-    for (int i = 0; i < NUM_ALMANAC_ZOMBIES; ++i) {
-        ZombieType aZombieType = GetZombieType(i);
+    int aCount = (gZombiePage == 1) ? NUM_PAGE2_ZOMBIES : NUM_ALMANAC_ZOMBIES;
+    for (int i = 0; i < aCount; ++i) {
+        ZombieType aZombieType = (gZombiePage == 1) ? kPage2Zombies[i] : GetZombieType(i);
         int aPosX = 0, aPosY = 0;
-        GetZombiePosition(aZombieType, aPosX, aPosY);
+        if (gZombiePage == 1) {
+            GetPage2ZombiePosition(i, aPosX, aPosY);
+        } else {
+            GetZombiePosition(aZombieType, aPosX, aPosY);
+        }
         if (aZombieType == ZombieType::ZOMBIE_INVALID) {
             continue;
         }
@@ -557,6 +671,18 @@ void AlmanacDialog::DrawZombies(Graphics *g) {
             case ZombieType::ZOMBIE_LADDER:
                 g->mTransY -= 3.0f;
                 break;
+            case ZombieType::ZOMBIE_REDEYE_GARGANTUAR:
+                g->mTransX += 15.0f;
+                g->mTransY += 17.0f;
+                break;
+            case ZombieType::ZOMBIE_GIGA_FOOTBALL:
+                g->mTransX -= 15.0f;
+                g->mTransY -= 1.0f;
+                break;
+            case ZombieType::ZOMBIE_SUPER_FAN_IMP:
+                g->mTransX -= 8.0f;
+                g->mTransY -= 7.0f;
+                break;
             default:
                 break;
         }
@@ -567,14 +693,22 @@ void AlmanacDialog::DrawZombies(Graphics *g) {
         }
 
         if (aSelectedZombie != aZombieType) {
-            mApp->mReanimatorCache->DrawCachedZombie(g, 0.0f, 0.0f, aDrawZombie);
+            if (aDrawZombie >= ZombieType::NUM_CACHED_ZOMBIE_TYPES) {
+                mApp->mReanimatorCache->DrawCachedExtendedZombie(g, 0.0f, 0.0f, aDrawZombie);
+            } else {
+                mApp->mReanimatorCache->DrawCachedZombie(g, 0.0f, 0.0f, aDrawZombie);
+            }
             g->PopState();
             g->DrawImage(Sexy::IMAGE_ALMANAC_ZOMBIEWINDOW2, aPosX, aPosY);
             continue;
         } else {
             g->mTransX -= 4.0f;
             g->mTransY -= 4.0f;
-            mApp->mReanimatorCache->DrawCachedZombie(g, 0.0f, 0.0f, aDrawZombie);
+            if (aDrawZombie >= ZombieType::NUM_CACHED_ZOMBIE_TYPES) {
+                mApp->mReanimatorCache->DrawCachedExtendedZombie(g, 0.0f, 0.0f, aDrawZombie);
+            } else {
+                mApp->mReanimatorCache->DrawCachedZombie(g, 0.0f, 0.0f, aDrawZombie);
+            }
             g->PopState();
             g->SetDrawMode(Graphics::DRAWMODE_ADDITIVE);
             g->SetColor(Color(255, 255, 255, 100));
@@ -616,9 +750,11 @@ void AlmanacDialog::DrawZombies(Graphics *g) {
                 g->mTransY += 5.0f;
                 break;
             case ZombieType::ZOMBIE_GARGANTUAR:
+            case ZombieType::ZOMBIE_REDEYE_GARGANTUAR:
                 g->mTransY += 30.0f;
                 break;
             case ZombieType::ZOMBIE_FOOTBALL:
+            case ZombieType::ZOMBIE_GIGA_FOOTBALL:
                 g->mTransX -= 10.0f;
                 drawShadow = true;
                 break;
