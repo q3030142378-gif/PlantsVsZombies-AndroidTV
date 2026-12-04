@@ -234,21 +234,31 @@ void LawnApp::LoadAddonImages() {
     addonImages.SelectorScreen_WoodSign3_press = GetImageByFileName("addonFiles/images/ZombatarWidget/SelectorScreen_WoodSign3_press");
     addonImages.zombatar_portrait = GetImageByFileName("ZOMBATAR");
     addonImages.crater_night_roof_center = GetImageByFileName("addonFiles/images/crater_night_roof_center");
-    addonImages.crater_night_roof_center->mNumRows = 1;
-    addonImages.crater_night_roof_center->mNumCols = 2;
+    if (addonImages.crater_night_roof_center != nullptr) {
+        addonImages.crater_night_roof_center->mNumRows = 1;
+        addonImages.crater_night_roof_center->mNumCols = 2;
+    }
     addonImages.crater_night_roof_left = GetImageByFileName("addonFiles/images/crater_night_roof_left");
-    addonImages.crater_night_roof_left->mNumRows = 1;
-    addonImages.crater_night_roof_left->mNumCols = 2;
+    if (addonImages.crater_night_roof_left != nullptr) {
+        addonImages.crater_night_roof_left->mNumRows = 1;
+        addonImages.crater_night_roof_left->mNumCols = 2;
+    }
     addonImages.leaderboard_selector = GetImageByFileName("images/leaderboard_selector");
     addonImages.zombie_duckytube_inwater = GetImageByFileName("reanim/zombie_duckytube_inwater");
     addonImages.burial_mound = GetImageByFileName("addonFiles/images/burial_mound");
-    addonImages.burial_mound->mNumRows = 3;
-    addonImages.burial_mound->mNumCols = 5;
+    if (addonImages.burial_mound != nullptr) {
+        addonImages.burial_mound->mNumRows = 3;
+        addonImages.burial_mound->mNumCols = 5;
+    }
     addonImages.burial_mound_dirt = GetImageByFileName("addonFiles/images/burial_mound_dirt");
-    addonImages.burial_mound_dirt->mNumRows = 3;
-    addonImages.burial_mound_dirt->mNumCols = 5;
+    if (addonImages.burial_mound_dirt != nullptr) {
+        addonImages.burial_mound_dirt->mNumRows = 3;
+        addonImages.burial_mound_dirt->mNumCols = 5;
+    }
     addonImages.seed_mounds = GetImageByFileName("addonFiles/images/seed_mounds");
-    addonImages.seed_mounds->mNumCols = 5;
+    if (addonImages.seed_mounds != nullptr) {
+        addonImages.seed_mounds->mNumCols = 5;
+    }
     addonImages.seedpacket_Zombie_Upgrade = GetImageByFileName("addonFiles/images/seedpacket_Zombie_Upgrade");
     addonImages.VS_Button = GetImageByFileName("images/VS Button");
     addonImages.VS_Button_selected = GetImageByFileName("images/VS Button_selected");
@@ -288,11 +298,17 @@ void LawnApp::LoadAddonImages() {
     // 与粒子定义共用原加载器缓存的图片，分列直接作用于粒子使用的对象。
     DefinitionLoadImage(&addonImages.IMAGE_RED_STINGER_SPLATS, "IMAGE_RED_STINGER_SPLATS", "addonFiles/particles/red_stinger_splats");
     DefinitionLoadImage(&addonImages.IMAGE_RED_STINGER_PARTICLES, "IMAGE_RED_STINGER_PARTICLES", "addonFiles/particles/red_stinger_particles");
-    addonImages.IMAGE_RED_STINGER_PARTICLES->mNumCols = 6;
+    if (addonImages.IMAGE_RED_STINGER_PARTICLES != nullptr) {
+        addonImages.IMAGE_RED_STINGER_PARTICLES->mNumCols = 6;
+    }
     DefinitionLoadImage(&addonImages.IMAGE_ZOMBIE_SKELETON_PARTICLES, "IMAGE_ZOMBIE_SKELETON_PARTICLES", "addonFiles/particles/zombie_skeleton_particles");
-    addonImages.IMAGE_ZOMBIE_SKELETON_PARTICLES->mNumCols = 4;
+    if (addonImages.IMAGE_ZOMBIE_SKELETON_PARTICLES != nullptr) {
+        addonImages.IMAGE_ZOMBIE_SKELETON_PARTICLES->mNumCols = 4;
+    }
     DefinitionLoadImage(&addonImages.IMAGE_ZOMBIE_PIGEON_FEEDER_BREADCRUMBS, "IMAGE_ZOMBIE_PIGEON_FEEDER_BREADCRUMBS", "addonFiles/particles/zombie_pigeon_feeder_breadcrumbs");
-    addonImages.IMAGE_ZOMBIE_PIGEON_FEEDER_BREADCRUMBS->mNumCols = 6;
+    if (addonImages.IMAGE_ZOMBIE_PIGEON_FEEDER_BREADCRUMBS != nullptr) {
+        addonImages.IMAGE_ZOMBIE_PIGEON_FEEDER_BREADCRUMBS->mNumCols = 6;
+    }
     addonImages.IMAGE_ZOMBIE_PIGEON_FEEDER_HEAD = GetImageByFileName("addonFiles/particles/ExtendedZombies/ZombiePigeonFeederHead");
     addonImages.IMAGE_ZOMBIE_PIGEON_FEEDER_ARM = GetImageByFileName("addonFiles/particles/ExtendedZombies/ZombiePigeonFeederArm");
     addonImages.IMAGE_REANIM_ZOMBIE_PIGEON_FEEDER_OUTERARM_UPPER2 = GetImageByFileName("addonFiles/reanim/ExtendedZombies/zombie_pigeon_feeder_outerarm_upper2");
