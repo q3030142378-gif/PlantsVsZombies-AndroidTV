@@ -167,6 +167,17 @@ ZombieDefinition &GetZombieDefinition(ZombieType theZombieType) {
         return gExtendedZombieDefs[theZombieType - NUM_CACHED_ZOMBIE_TYPES];
     }
 
+    static bool sZombotanyNamesInitialized = false;
+    if (!sZombotanyNamesInitialized) {
+        sZombotanyNamesInitialized = true;
+        gZombieDefs[ZOMBIE_PEA_HEAD].mZombieName = "PEA_HEAD_ZOMBIE";
+        gZombieDefs[ZOMBIE_WALLNUT_HEAD].mZombieName = "WALLNUT_HEAD_ZOMBIE";
+        gZombieDefs[ZOMBIE_JALAPENO_HEAD].mZombieName = "JALAPENO_HEAD_ZOMBIE";
+        gZombieDefs[ZOMBIE_GATLING_HEAD].mZombieName = "GATLING_HEAD_ZOMBIE";
+        gZombieDefs[ZOMBIE_SQUASH_HEAD].mZombieName = "SQUASH_HEAD_ZOMBIE";
+        gZombieDefs[ZOMBIE_TALLNUT_HEAD].mZombieName = "TALLNUT_HEAD_ZOMBIE";
+    }
+
     return gZombieDefs[theZombieType];
 }
 
