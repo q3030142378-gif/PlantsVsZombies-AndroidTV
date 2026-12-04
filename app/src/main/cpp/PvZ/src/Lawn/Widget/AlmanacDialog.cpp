@@ -49,8 +49,8 @@ namespace {
 
 GameButton *gAlmanacBackButton;
 GameButton *gAlmanacCloseButton;
-NewLawnButton *gZombiePrevButton;
-NewLawnButton *gZombieNextButton;
+GameButton *gZombiePrevButton;
+GameButton *gZombieNextButton;
 int gZombiePage = 0;
 
 constexpr ZombieType kPage2Zombies[] = {
@@ -84,28 +84,24 @@ inline void UpdateZombiePageButtons(AlmanacPage thePage) {
     bool show = (thePage == AlmanacPage::ALMANAC_PAGE_ZOMBIES);
     if (gZombiePrevButton != nullptr) {
         if (show) {
-            int w = Sexy::IMAGE_STORE_PREVBUTTON->GetWidth();
-            int h = Sexy::IMAGE_STORE_PREVBUTTON->GetHeight();
-            gZombiePrevButton->Resize(34, 505, w, h);
-            gZombiePrevButton->SetVisible(true);
-            gZombiePrevButton->SetDisabled(gZombiePage == 0);
+            gZombiePrevButton->Resize(22, 505, 110, 42);
+            gZombiePrevButton->mBtnNoDraw = false;
+            gZombiePrevButton->mDisabled = (gZombiePage == 0);
         } else {
             gZombiePrevButton->Resize(0, 0, 0, 0);
-            gZombiePrevButton->SetVisible(false);
-            gZombiePrevButton->SetDisabled(true);
+            gZombiePrevButton->mBtnNoDraw = true;
+            gZombiePrevButton->mDisabled = true;
         }
     }
     if (gZombieNextButton != nullptr) {
         if (show) {
-            int w = Sexy::IMAGE_STORE_NEXTBUTTON->GetWidth();
-            int h = Sexy::IMAGE_STORE_NEXTBUTTON->GetHeight();
-            gZombieNextButton->Resize(348, 505, w, h);
-            gZombieNextButton->SetVisible(true);
-            gZombieNextButton->SetDisabled(gZombiePage == 1);
+            gZombieNextButton->Resize(328, 505, 110, 42);
+            gZombieNextButton->mBtnNoDraw = false;
+            gZombieNextButton->mDisabled = (gZombiePage == 1);
         } else {
             gZombieNextButton->Resize(0, 0, 0, 0);
-            gZombieNextButton->SetVisible(false);
-            gZombieNextButton->SetDisabled(true);
+            gZombieNextButton->mBtnNoDraw = true;
+            gZombieNextButton->mDisabled = true;
         }
     }
 }
@@ -130,17 +126,15 @@ void AlmanacDialog::_constructor(LawnApp *theApp) {
     gAlmanacCloseButton->Resize(ALMANAC_BUTTON_CLOSE_X, ALMANAC_BUTTON_CLOSE_Y, ALMANAC_BUTTON_WIDTH, ALMANAC_BUTTON_HEIGHT);
 
     gZombiePage = 0;
-    gZombiePrevButton = MakeNewButton(ALMANAC_BUTTON_ZOMBIE_PREV, this, this, "", nullptr, Sexy::IMAGE_STORE_PREVBUTTON, Sexy::IMAGE_STORE_PREVBUTTONHIGHLIGHT, Sexy::IMAGE_STORE_PREVBUTTONHIGHLIGHT);
-    gZombiePrevButton->mDisabledImage = Sexy::IMAGE_STORE_PREVBUTTONDISABLED;
+    gZombiePrevButton = MakeButton(ALMANAC_BUTTON_ZOMBIE_PREV, this, this, "上一页");
     gZombiePrevButton->Resize(0, 0, 0, 0);
-    gZombiePrevButton->SetVisible(false);
-    gZombiePrevButton->SetDisabled(true);
+    gZombiePrevButton->mBtnNoDraw = true;
+    gZombiePrevButton->mDisabled = true;
 
-    gZombieNextButton = MakeNewButton(ALMANAC_BUTTON_ZOMBIE_NEXT, this, this, "", nullptr, Sexy::IMAGE_STORE_NEXTBUTTON, Sexy::IMAGE_STORE_NEXTBUTTONHIGHLIGHT, Sexy::IMAGE_STORE_NEXTBUTTONHIGHLIGHT);
-    gZombieNextButton->mDisabledImage = Sexy::IMAGE_STORE_NEXTBUTTONDISABLED;
+    gZombieNextButton = MakeButton(ALMANAC_BUTTON_ZOMBIE_NEXT, this, this, "下一页");
     gZombieNextButton->Resize(0, 0, 0, 0);
-    gZombieNextButton->SetVisible(false);
-    gZombieNextButton->SetDisabled(true);
+    gZombieNextButton->mBtnNoDraw = true;
+    gZombieNextButton->mDisabled = true;
 
 
     // 为泳池背景加入PoolEffect。这里挖空背景图，挖出一块透明方形
@@ -155,8 +149,8 @@ void AlmanacDialog::_destructor() {
 
     gAlmanacBackButton->~GameButton();
     gAlmanacCloseButton->~GameButton();
-    delete gZombiePrevButton;
-    delete gZombieNextButton;
+    gZombiePrevButton->~GameButton();
+    gZombieNextButton->~GameButton();
     gAlmanacBackButton = nullptr;
     gAlmanacCloseButton = nullptr;
     gZombiePrevButton = nullptr;
