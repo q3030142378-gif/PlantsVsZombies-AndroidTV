@@ -429,6 +429,24 @@ void Music2::StopAllMusic() {
 }
 
 void Music2::StartGameMusic(bool theStart) {
+    if (theStart && mApp != nullptr) {
+        if (mApp->IsAdventureMode() && mApp->mBoard != nullptr) {
+            int lvl = mApp->mBoard->mLevel;
+            if (lvl == 50) {
+                GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_ROOF_GRAZETHEROOF);
+                return;
+            } else if (lvl >= 51 && lvl <= 59) {
+                GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS);
+                return;
+            } else if (lvl == 60) {
+                GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_FINAL_BOSS_BRAINIAC_MANIAC);
+                return;
+            }
+        } else if (mApp->mGameMode == GameMode::GAMEMODE_SURVIVAL_ENDLESS_STAGE_6) {
+            GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS);
+            return;
+        }
+    }
     old_Music2_StartGameMusic(this, theStart);
 }
 
