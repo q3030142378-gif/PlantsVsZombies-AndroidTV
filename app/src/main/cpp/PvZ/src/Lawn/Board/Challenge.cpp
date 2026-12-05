@@ -944,6 +944,31 @@ void Challenge::ScaryPotterOpenPot(GridItem *theScaryPot) {
 }
 
 void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
+    if (mApp->IsAdventureMode() && mBoard->mLevel == 50) {
+        SeedBank *aSeedBank = mBoard->mSeedBank[thePlayerIndex];
+        if (aSeedBank != nullptr && !mBoard->HasLevelAwardDropped()) {
+            aSeedBank->UpdateConveyorBelt();
+            int &aCounter = (thePlayerIndex == 0) ? mConveyorBeltCounter1 : mConveyorBeltCounter2;
+            aCounter--;
+            if (aCounter <= 0) {
+                aCounter = 350;
+                if (aSeedBank->GetNumSeedsOnConveyorBelt() < 9) {
+                    static constexpr SeedType kWorld5Seeds[] = {
+                        SeedType::SEED_CABBAGEPULT,
+                        SeedType::SEED_FLOWERPOT,
+                        SeedType::SEED_KERNELPULT,
+                        SeedType::SEED_GARLIC,
+                        SeedType::SEED_UMBRELLA,
+                        SeedType::SEED_MARIGOLD,
+                        SeedType::SEED_MELONPULT,
+                    };
+                    SeedType aSeed = kWorld5Seeds[Rand(std::size(kWorld5Seeds))];
+                    aSeedBank->AddSeed(aSeed, false);
+                }
+            }
+        }
+        return;
+    }
     if (IsRemoteClientOrViewer()) {
         SeedBank *aSeedBank = mBoard->mSeedBank[thePlayerIndex];
         if (aSeedBank != nullptr && !mBoard->HasLevelAwardDropped()) {

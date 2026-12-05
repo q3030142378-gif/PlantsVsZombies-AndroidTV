@@ -618,6 +618,13 @@ void Board::ProcessDeleteQueue() {
     }
 }
 
+bool Board::HasConveyorBeltSeedBankHook(int thePlayerIndex) {
+    if (mApp->IsAdventureMode() && mLevel == 50) {
+        return true;
+    }
+    return old_Board_HasConveyorBeltSeedBank(this, thePlayerIndex);
+}
+
 void Board::InitLevel() {
     old_Board_InitLevel(this);
     if (mApp->IsVSMode() && StageIsNight()) {
@@ -1572,7 +1579,8 @@ Coin *Board::AddCoin(int theX, int theY, CoinType theCoinType, CoinMotion theCoi
         const bool isAwardDrop = (theCoinMotion == CoinMotion::COIN_MOTION_FROM_BOSS)
             || (theCoinType == CoinType::COIN_FINAL_SEED_PACKET || theCoinType == CoinType::COIN_TROPHY || theCoinType == CoinType::COIN_AWARD_MONEY_BAG
                 || theCoinType == CoinType::COIN_AWARD_SILVER_SUNFLOWER || theCoinType == CoinType::COIN_AWARD_GOLD_SUNFLOWER || theCoinType == CoinType::COIN_NOTE
-                || theCoinType == CoinType::COIN_ALMANAC || theCoinType == CoinType::COIN_AWARD_PRESENT || theCoinType == CoinType::COIN_PRESENT_PLANT);
+                || theCoinType == CoinType::COIN_ALMANAC || theCoinType == CoinType::COIN_AWARD_PRESENT || theCoinType == CoinType::COIN_PRESENT_PLANT
+                || theCoinType == CoinType::COIN_AWARD_BAG_DIAMOND);
         if (isAwardDrop) {
             if (mLevel == 54) {
                 theCoinType = CoinType::COIN_ALMANAC;
@@ -4880,7 +4888,7 @@ void Board::PickZombieWaves() {
         const ZombieType *listPtr = nullptr;
         int listLen = 0;
 
-        static constexpr ZombieType w50[] = {ZombieType::ZOMBIE_NORMAL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_BUNGEE, ZombieType::ZOMBIE_LADDER, ZombieType::ZOMBIE_CATAPULT, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_IMP};
+        static constexpr ZombieType w50[] = {ZombieType::ZOMBIE_BUNGEE, ZombieType::ZOMBIE_LADDER, ZombieType::ZOMBIE_CATAPULT, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_IMP, ZombieType::ZOMBIE_POGO, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_ZAMBONI, ZombieType::ZOMBIE_JACK_IN_THE_BOX};
         static constexpr ZombieType w51[] = {ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_POLEVAULTER, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_NORMAL};
         static constexpr ZombieType w52[] = {ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_NORMAL};
         static constexpr ZombieType w53[] = {ZombieType::ZOMBIE_GIGA_POLEVAULTER, ZombieType::ZOMBIE_POLEVAULTER, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_LADDER, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_NORMAL};
@@ -4907,7 +4915,7 @@ void Board::PickZombieWaves() {
         if (listPtr != nullptr) {
             mNumWaves = waveCount;
             for (int w = 0; w < mNumWaves; ++w) {
-                int count = (mLevel == 55) ? (2 + (w / 4) + (IsFlagWave(w) ? 4 : 0)) : (1 + (w / 5) + (IsFlagWave(w) ? 3 : 0));
+                int count = (mLevel == 50 || mLevel == 55) ? (2 + (w / 4) + (IsFlagWave(w) ? 4 : 0)) : (1 + (w / 5) + (IsFlagWave(w) ? 3 : 0));
                 if (count > MAX_ZOMBIES_IN_WAVE - 1) count = MAX_ZOMBIES_IN_WAVE - 1;
                 for (int k = 0; k < count; ++k) {
                     int maxIdx = (w < 4) ? std::min(listLen, 3) : listLen;
