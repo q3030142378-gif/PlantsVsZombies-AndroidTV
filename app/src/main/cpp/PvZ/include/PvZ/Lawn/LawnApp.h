@@ -737,6 +737,7 @@ inline SeedType (*old_LawnApp_GetAwardSeedForLevel)(LawnApp *lawnApp, int theLev
 inline int gAwardSeedLevelOverride = -1;
 inline bool gForceLevel50 = false;
 inline int gPreLevelFlags = -1;
+inline int gLastWonAdventureLevel = -1;
 
 inline void (*old_LawnApp_KillAwardScreen)(LawnApp *lawnApp);
 
