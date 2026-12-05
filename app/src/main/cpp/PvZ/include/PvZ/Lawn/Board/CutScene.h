@@ -86,6 +86,7 @@ public:
     void StartLevelIntro() {
         reinterpret_cast<void (*)(CutScene *)>(CutScene_StartLevelIntroAddr)(this);
     }
+    void StartLevelIntroHook();
     int FindAndPlaceZombie(int theZombieType, bool theZombieGrid[5][5]) {
         return reinterpret_cast<int (*)(CutScene *, int, bool[5][5])>(CutScene_FindAndPlaceZombieAddr)(this, theZombieType, theZombieGrid);
     }
@@ -127,5 +128,6 @@ inline void (*old_CutScene_Update)(CutScene *instance);
 inline void (*old_CutScene_PlaceLawnItems)(CutScene *cutScene);
 
 inline void (*old_CutScene_AddFlowerPots)(CutScene *cutScene);
+inline void (*old_CutScene_StartLevelIntro)(CutScene *cutScene);
 
 #endif // PVZ_LAWN_BOARD_CUT_SCENE_H
