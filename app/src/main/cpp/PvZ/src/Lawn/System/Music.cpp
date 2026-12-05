@@ -34,6 +34,10 @@
 #define LOWORD(a) ((a) & 0xFFFF)
 
 void Music::StartGameMusic(bool theStart) {
+    if (mApp != nullptr && mApp->mBoard != nullptr && !mApp->IsFinalBossLevel() && mApp->mBoard->mBackground == BackgroundType::BACKGROUND_6_BOSS) {
+        PlayMusic(MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS, -1, -1);
+        return;
+    }
     old_Music_StartGameMusic(this, theStart);
 }
 
