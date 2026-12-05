@@ -1730,7 +1730,7 @@ void Projectile::CheckForCollision() {
         return;
     }
 
-    if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && (mPosY > 600.0f || mPosY < 40.0f)) {
+    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55)) && (mPosY > 600.0f || mPosY < 40.0f)) {
         // 添加一段逻辑，让重型武器中所有Y方向出界的子弹都会消失。无论子弹种类。
         Die();
         return;
@@ -1976,7 +1976,7 @@ void Projectile::Draw(Graphics *g) {
 }
 
 void Projectile::DrawShadow(Graphics *g) {
-    if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON)
+    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55)))
         return;
 
     int aCelCol = 0;

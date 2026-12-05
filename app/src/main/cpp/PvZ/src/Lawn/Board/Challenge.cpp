@@ -649,6 +649,12 @@ PlantingReason Challenge::CanPlantAt(int theGridX, int theGridY, SeedType theSee
 }
 
 void Challenge::InitLevel() {
+    if (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55) {
+        mApp->mGameMode = GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON;
+        old_Challenge_InitLevel(this);
+        mApp->mGameMode = GameMode::GAMEMODE_ADVENTURE;
+        return;
+    }
     old_Challenge_InitLevel(this);
 
     if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_BUTTERED_POPCORN) {
@@ -678,7 +684,13 @@ void Challenge::InitLevel() {
 }
 
 void Challenge::StartLevel() {
-    old_Challenge_StartLevel(this);
+    if (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55) {
+        mApp->mGameMode = GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON;
+        old_Challenge_StartLevel(this);
+        mApp->mGameMode = GameMode::GAMEMODE_ADVENTURE;
+    } else {
+        old_Challenge_StartLevel(this);
+    }
 
     if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mBoard->mLevel == 55)) && heavyWeaponAccel) {
         Native::BridgeApp *bridgeApp = Native::BridgeApp::getSingleton();
