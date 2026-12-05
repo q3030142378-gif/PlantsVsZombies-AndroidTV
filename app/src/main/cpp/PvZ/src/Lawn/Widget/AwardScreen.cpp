@@ -73,7 +73,7 @@ void AwardScreen::Draw(Sexy::Graphics *g) {
         old_AwardScreen_Draw(this, g);
         int coverH = (mStartButton != nullptr) ? (mStartButton->mY - 4) : 480;
         g->SetColor(Sexy::Color(0, 0, 0));
-        g->FillRect(0, 0, 800, coverH);
+        g->FillRect(Sexy::Rect(0, 0, 800, coverH));
         g->SetColorizeImages(false);
         g->DrawImage(Sexy::IMAGE_ZOMBIE_NOTE, 160, 75);
         Sexy::Rect noteRect(240, 150, 320, 240);
