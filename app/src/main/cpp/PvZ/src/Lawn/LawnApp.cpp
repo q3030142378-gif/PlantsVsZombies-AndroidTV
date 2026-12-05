@@ -1477,7 +1477,7 @@ bool LawnApp::IsNight() {
     if (IsIceDemo() || mPlayerInfo == nullptr)
         return false;
 
-    return (mPlayerInfo->mLevel >= 11 && mPlayerInfo->mLevel <= 20) || (mPlayerInfo->mLevel >= 31 && mPlayerInfo->mLevel <= 40) || mPlayerInfo->mLevel == 50;
+    return (mPlayerInfo->mLevel >= 11 && mPlayerInfo->mLevel <= 20) || (mPlayerInfo->mLevel >= 31 && mPlayerInfo->mLevel <= 40) || (mPlayerInfo->mLevel >= 51 && mPlayerInfo->mLevel <= 60);
 }
 
 int LawnApp::TrophiesNeedForGoldSunflower() {
@@ -1615,7 +1615,7 @@ bool LawnApp::IsSurvivalHard(GameMode theGameMode) {
 
 bool LawnApp::IsSurvivalEndless(GameMode theGameMode) {
     int aLevel = theGameMode - GameMode::GAMEMODE_SURVIVAL_ENDLESS_STAGE_1;
-    return aLevel >= 0 && aLevel <= 4;
+    return (aLevel >= 0 && aLevel <= 4) || theGameMode == GameMode::GAMEMODE_SURVIVAL_ENDLESS_STAGE_6;
 }
 
 bool LawnApp::IsEndlessScaryPotter(GameMode theGameMode) {
@@ -1696,7 +1696,7 @@ bool LawnApp::IsMiniBossLevel() const {
     if (mBoard == nullptr)
         return false;
 
-    return (IsAdventureMode() && mPlayerInfo->mLevel == 10) || (IsAdventureMode() && mPlayerInfo->mLevel == 20) || (IsAdventureMode() && mPlayerInfo->mLevel == 30);
+    return (IsAdventureMode() && mPlayerInfo->mLevel == 10) || (IsAdventureMode() && mPlayerInfo->mLevel == 20) || (IsAdventureMode() && mPlayerInfo->mLevel == 30) || (IsAdventureMode() && mPlayerInfo->mLevel == 50);
 }
 
 bool LawnApp::IsFinalBossLevel() const {
@@ -1708,7 +1708,7 @@ bool LawnApp::IsFinalBossLevel() const {
         return true;
     }
 
-    return IsAdventureMode() && mPlayerInfo->mLevel == 50;
+    return IsAdventureMode() && mPlayerInfo->mLevel == 60;
 }
 
 PottedPlant *LawnApp::GetPottedPlantByIndex(int thePottedPlantIndex) const {
