@@ -802,3 +802,11 @@ Color Coin::GetColor() {
 
     return Color::White;
 }
+
+
+SeedType Coin::GetFinalSeedPacketTypeHook() {
+    if (mApp != nullptr && mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel >= 50 && mBoard->mLevel <= 59) {
+        return mApp->GetAwardSeedForLevel(mBoard->mLevel);
+    }
+    return old_Coin_GetFinalSeedPacketType(this);
+}
