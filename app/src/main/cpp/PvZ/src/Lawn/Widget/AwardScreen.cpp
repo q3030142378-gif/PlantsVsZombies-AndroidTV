@@ -54,6 +54,15 @@ bool AwardScreen::IsPaperNote() {
     return old_AwardScreen_IsPaperNote(this);
 }
 
+void AwardScreen::DrawBottom(Sexy::Graphics *g, const pvzstl::string &theTitle, const pvzstl::string &theName, const pvzstl::string &theDescription) {
+    if (gAwardAlmanacPage2) {
+        pvzstl::string customDesc("你现在可以浏览僵尸图鉴中的第二页了");
+        old_AwardScreen_DrawBottom(this, g, theTitle, theName, customDesc);
+        return;
+    }
+    old_AwardScreen_DrawBottom(this, g, theTitle, theName, theDescription);
+}
+
 void AwardScreen::Draw(Sexy::Graphics *g) {
     if (mApp == nullptr || mApp->mPlayerInfo == nullptr || !mApp->IsAdventureMode()) {
         old_AwardScreen_Draw(this, g);
@@ -61,9 +70,20 @@ void AwardScreen::Draw(Sexy::Graphics *g) {
     }
     int lvl = mApp->mPlayerInfo->mLevel;
     if (lvl == 50) {
+        mApp->mPlayerInfo->mLevel = 10;
+        old_AwardScreen_Draw(this, g);
+        mApp->mPlayerInfo->mLevel = 50;
         g->DrawImage(Sexy::IMAGE_ZOMBIE_NOTE, 160, 75);
         Sexy::Rect noteRect(240, 150, 320, 240);
         TodDrawStringWrapped(g, TodStringTranslate("[NOTE_WORLD5_5_10]"), noteRect, Sexy::FONT_BRIANNETOD16, Sexy::Color(20, 20, 20), DrawStringJustification::DS_ALIGN_LEFT, false);
+        return;
+    }
+    if (lvl == 55) {
+        gAwardAlmanacPage2 = true;
+        mApp->mPlayerInfo->mLevel = 15;
+        old_AwardScreen_Draw(this, g);
+        mApp->mPlayerInfo->mLevel = 55;
+        gAwardAlmanacPage2 = false;
         return;
     }
     if (lvl == 60) {
@@ -78,15 +98,15 @@ void AwardScreen::Draw(Sexy::Graphics *g) {
         mApp->mPlayerInfo->mLevel = 61;
         return;
     }
-    old_AwardScreen_Draw(this, g);
-    if (lvl == 55) {
-        Sexy::Rect textRect(230, 390, 340, 80);
-        TodDrawString(g, "你获得了额外图鉴！", 400, 355, Sexy::FONT_DWARVENTODCRAFT18, Sexy::Color(213, 159, 43), DrawStringJustification::DS_ALIGN_CENTER);
-        TodDrawStringWrapped(g, "你现在可以查看僵尸图鉴中的第二页了。", textRect, Sexy::FONT_BRIANNETOD16, Sexy::Color(40, 50, 90), DrawStringJustification::DS_ALIGN_CENTER, false);
-    } else if (lvl >= 51 && lvl <= 59 && lvl != 55) {
-        TodDrawString(g, "钱袋（3颗钻石）", 400, 355, Sexy::FONT_DWARVENTODCRAFT18, Sexy::Color(213, 159, 43), DrawStringJustification::DS_ALIGN_CENTER);
-        TodDrawString(g, "获得 3000 金币！", 400, 405, Sexy::FONT_BRIANNETOD16, Sexy::Color(40, 50, 90), DrawStringJustification::DS_ALIGN_CENTER);
+    if (lvl >= 51 && lvl <= 59) {
+        gAwardSeedLevelOverride = lvl - 1;
+        mApp->mPlayerInfo->mLevel = 2;
+        old_AwardScreen_Draw(this, g);
+        mApp->mPlayerInfo->mLevel = lvl;
+        gAwardSeedLevelOverride = -1;
+        return;
     }
+    old_AwardScreen_Draw(this, g);
 }
 
 void AwardScreen::StartButtonPressedHook() {
@@ -99,8 +119,6 @@ void AwardScreen::StartButtonPressedHook() {
         if (nextLevel >= 51 && nextLevel <= 60) {
             if (nextLevel == 55) {
                 mApp->mPlayerInfo->SetFlag(1 << 20, true);
-            } else if (nextLevel != 60) {
-                mApp->mPlayerInfo->AddCoins(300);
             }
             mApp->mPlayerInfo->SaveDetails();
             mApp->KillAwardScreen();

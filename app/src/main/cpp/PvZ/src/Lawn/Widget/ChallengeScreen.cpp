@@ -314,7 +314,7 @@ void ChallengeScreen::_constructor(LawnApp *theApp, ChallengePage thePage) {
     mToolTip->mVisible = false;
     UpdateButtons();
     if (mApp->mGameMode != GameMode::GAMEMODE_UPSELL || mApp->mGameScene != GameScenes::SCENE_LEVEL_INTRO) {
-        mApp->mMusic->MakeSureMusicIsPlaying(MusicTune::MUSIC_TUNE_CHOOSE_YOUR_SEEDS);
+        mApp->mMusic->GetVTable()->MakeSureMusicIsPlaying(mApp->mMusic, MusicTune::MUSIC_TUNE_CHOOSE_YOUR_SEEDS);
     }
     auto *aPlayerInfo = mApp->mPlayerInfo;
     if (mPage == CHALLENGE_PAGE_SURVIVAL && aPlayerInfo->GetFlag(512)) {
