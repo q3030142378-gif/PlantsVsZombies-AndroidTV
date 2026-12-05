@@ -1445,6 +1445,8 @@ inline void *AwardScreen_GameButtonDownAddr;
 inline void *AwardScreen_MouseDownAddr;
 inline void *AwardScreen_MouseUpAddr;
 inline void *AwardScreen_StartButtonPressedAddr;
+inline void *AwardScreen_DrawAddr;
+inline void *AwardScreen_IsPaperNoteAddr;
 inline void *Sexy_DefaultPlayerInfo_SaveDetailsAddr;
 inline void *Sexy_DefaultPlayerInfo_GetIdAddr;
 inline void *LawnPlayerInfo_GetFlagAddr;
