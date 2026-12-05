@@ -447,6 +447,7 @@ public:
     bool IsFirstTimeAdventureMode() {
         return reinterpret_cast<bool (*)(LawnApp *)>(LawnApp_IsFirstTimeAdventureModeAddr)(this);
     }
+    bool IsFirstTimeAdventureModeHook();
     // 阻塞式函数，能创建并立即展示一个带按钮的对话框。按钮个数由最后一个参数决定。其返回值就是用户按下的按钮ID，一般情况下只可能为1000/1001
     int LawnMessageBox(Dialogs theDialogId, // 用于标识本对话框的ID，以便于用KillDialog(theDialogId)关闭此对话框。一般用不到，所以随便填个数字就可以
                        const char *theHeaderName,
@@ -733,6 +734,7 @@ inline void (*old_LawnApp_ClearSecondPlayer)(LawnApp *lawnApp);
 inline void (*old_LawnApp_DoBackToMain)(LawnApp *lawnApp);
 
 inline void (*old_LawnApp_ShowAwardScreen)(LawnApp *lawnApp, AwardType a2);
+inline bool (*old_LawnApp_IsFirstTimeAdventureMode)(LawnApp *lawnApp);
 inline SeedType (*old_LawnApp_GetAwardSeedForLevel)(LawnApp *lawnApp, int theLevel);
 inline int gAwardSeedLevelOverride = -1;
 inline bool gForceLevel50 = false;
