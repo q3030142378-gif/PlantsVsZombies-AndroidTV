@@ -1920,6 +1920,20 @@ void LawnApp::PreNewGame(GameMode theGameMode, bool theLookForSavedGame) {
         NewGame();
         return;
     }
+    if (theGameMode == GameMode::GAMEMODE_ADVENTURE && mPlayerInfo != nullptr && mPlayerInfo->mLevel == 50) {
+        gForceLevel50 = true;
+        mPlayerInfo->mLevel = 10;
+        old_LawnApp_PreNewGame(this, theGameMode, false);
+        mPlayerInfo->mLevel = 50;
+        if (mBoard != nullptr) {
+            mBoard->mLevel = 50;
+        }
+        gForceLevel50 = false;
+        if (mMusic != nullptr) {
+            mMusic->GetVTable()->StartGameMusic(mMusic, true);
+        }
+        return;
+    }
     old_LawnApp_PreNewGame(this, theGameMode, theLookForSavedGame);
 }
 
