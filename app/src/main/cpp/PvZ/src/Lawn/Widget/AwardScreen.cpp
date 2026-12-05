@@ -44,7 +44,18 @@ void AwardScreen::MouseUp(int x, int y, int theClickCount) {
 #include "PvZ/SexyAppFramework/Graphics/Graphics.h"
 #include "PvZ/TodLib/Common/TodStringFile.h"
 
+inline void SyncWonLevelFromPending(LawnApp *mApp) {
+    if (mApp != nullptr && mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr && gLastWonAdventureLevel >= 50 && gLastWonAdventureLevel <= 60) {
+        mApp->mPlayerInfo->mLevel = gLastWonAdventureLevel + 1;
+        if (gLastWonAdventureLevel == 50 && gPreLevelFlags >= 0) {
+            mApp->mPlayerInfo->mFlags = gPreLevelFlags;
+            gPreLevelFlags = -1;
+        }
+    }
+}
+
 bool AwardScreen::IsPaperNote() {
+    SyncWonLevelFromPending(mApp);
     if (mApp != nullptr && mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
         int lvl = mApp->mPlayerInfo->mLevel;
         if (lvl == 50 || lvl == 60) {
@@ -64,6 +75,7 @@ void AwardScreen::DrawBottom(Sexy::Graphics *g, const pvzstl::string &theTitle, 
 }
 
 void AwardScreen::Draw(Sexy::Graphics *g) {
+    SyncWonLevelFromPending(mApp);
     if (mApp == nullptr || mApp->mPlayerInfo == nullptr || !mApp->IsAdventureMode()) {
         old_AwardScreen_Draw(this, g);
         return;
@@ -112,6 +124,8 @@ void AwardScreen::Draw(Sexy::Graphics *g) {
 }
 
 void AwardScreen::StartButtonPressedHook() {
+    SyncWonLevelFromPending(mApp);
+    gLastWonAdventureLevel = -1;
     if (mApp != nullptr && mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
         int nextLevel = mApp->mPlayerInfo->mLevel;
         if (nextLevel == 50) {
