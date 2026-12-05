@@ -38,7 +38,6 @@ void AwardScreen::MouseUp(int x, int y, int theClickCount) {
 }
 
 
-#include "PvZ/GlobalVariable.h"
 #include "PvZ/Lawn/LawnApp.h"
 #include "PvZ/Lawn/System/PlayerInfo.h"
 #include "PvZ/SexyAppFramework/Graphics/Font.h"
@@ -46,8 +45,11 @@ void AwardScreen::MouseUp(int x, int y, int theClickCount) {
 #include "PvZ/TodLib/Common/TodStringFile.h"
 
 bool AwardScreen::IsPaperNote() {
-    if (mApp != nullptr && mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr && mApp->mPlayerInfo->mLevel == 59) {
-        return true;
+    if (mApp != nullptr && mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
+        int lvl = mApp->mPlayerInfo->mLevel;
+        if (lvl == 50 || lvl == 60) {
+            return true;
+        }
     }
     return old_AwardScreen_IsPaperNote(this);
 }
@@ -58,55 +60,58 @@ void AwardScreen::Draw(Sexy::Graphics *g) {
         return;
     }
     int lvl = mApp->mPlayerInfo->mLevel;
-    if (lvl == 59) {
-        mApp->mPlayerInfo->mLevel = 49;
-        old_AwardScreen_Draw(this, g);
-        mApp->mPlayerInfo->mLevel = 59;
-        return;
-    }
-    Sexy::Font *aTitleFont = (addonFonts.JN_BOBO_HEI24 != nullptr) ? static_cast<Sexy::Font *>(addonFonts.JN_BOBO_HEI24) : Sexy::FONT_DWARVENTODCRAFT18;
-    Sexy::Font *aBodyFont = (addonFonts.JN_BOBO_HEI20 != nullptr) ? static_cast<Sexy::Font *>(addonFonts.JN_BOBO_HEI20) : Sexy::FONT_BRIANNETOD16;
-    if (lvl == 49) {
+    if (lvl == 50) {
         g->DrawImage(Sexy::IMAGE_ZOMBIE_NOTE, 160, 75);
         Sexy::Rect noteRect(240, 150, 320, 240);
-        TodDrawStringWrapped(g, TodStringTranslate("[NOTE_WORLD5_5_10]"), noteRect, aBodyFont, Sexy::Color(20, 20, 20), DrawStringJustification::DS_ALIGN_LEFT, false);
+        TodDrawStringWrapped(g, TodStringTranslate("[NOTE_WORLD5_5_10]"), noteRect, Sexy::FONT_BRIANNETOD16, Sexy::Color(20, 20, 20), DrawStringJustification::DS_ALIGN_LEFT, false);
+        return;
+    }
+    if (lvl == 60) {
+        mApp->mPlayerInfo->mLevel = 50;
+        old_AwardScreen_Draw(this, g);
+        mApp->mPlayerInfo->mLevel = 60;
+        return;
+    }
+    if (lvl == 61) {
+        mApp->mPlayerInfo->mLevel = 51;
+        old_AwardScreen_Draw(this, g);
+        mApp->mPlayerInfo->mLevel = 61;
         return;
     }
     old_AwardScreen_Draw(this, g);
-    if (lvl == 54) {
+    if (lvl == 55) {
         Sexy::Rect textRect(230, 390, 340, 80);
-        TodDrawString(g, "你获得了额外图鉴！", 400, 355, aTitleFont, Sexy::Color(213, 159, 43), DrawStringJustification::DS_ALIGN_CENTER);
-        TodDrawStringWrapped(g, "你现在可以查看僵尸图鉴中的第二页了。", textRect, aBodyFont, Sexy::Color(40, 50, 90), DrawStringJustification::DS_ALIGN_CENTER, false);
-    } else if (lvl >= 50 && lvl <= 58 && lvl != 54) {
-        TodDrawString(g, "钱袋（3颗钻石）", 400, 355, aTitleFont, Sexy::Color(213, 159, 43), DrawStringJustification::DS_ALIGN_CENTER);
-        TodDrawString(g, "获得 3000 金币！", 400, 405, aBodyFont, Sexy::Color(40, 50, 90), DrawStringJustification::DS_ALIGN_CENTER);
+        TodDrawString(g, "你获得了额外图鉴！", 400, 355, Sexy::FONT_DWARVENTODCRAFT18, Sexy::Color(213, 159, 43), DrawStringJustification::DS_ALIGN_CENTER);
+        TodDrawStringWrapped(g, "你现在可以查看僵尸图鉴中的第二页了。", textRect, Sexy::FONT_BRIANNETOD16, Sexy::Color(40, 50, 90), DrawStringJustification::DS_ALIGN_CENTER, false);
+    } else if (lvl >= 51 && lvl <= 59 && lvl != 55) {
+        TodDrawString(g, "钱袋（3颗钻石）", 400, 355, Sexy::FONT_DWARVENTODCRAFT18, Sexy::Color(213, 159, 43), DrawStringJustification::DS_ALIGN_CENTER);
+        TodDrawString(g, "获得 3000 金币！", 400, 405, Sexy::FONT_BRIANNETOD16, Sexy::Color(40, 50, 90), DrawStringJustification::DS_ALIGN_CENTER);
     }
 }
 
 void AwardScreen::StartButtonPressedHook() {
     if (mApp != nullptr && mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
-        int preLevel = mApp->mPlayerInfo->mLevel;
-        if (preLevel == 54) {
-            mApp->mPlayerInfo->SetFlag(1 << 20, true);
-        } else if (preLevel >= 50 && preLevel <= 58 && preLevel != 54) {
-            mApp->mPlayerInfo->AddCoins(300);
-        }
-        if (preLevel == 50) {
-            // 5-10 不触发二周目重置，推进到 6-1
-            mApp->mPlayerInfo->mLevel = 48;
+        int nextLevel = mApp->mPlayerInfo->mLevel;
+        if (nextLevel == 50) {
             old_AwardScreen_StartButtonPressed(this);
-            mApp->mPlayerInfo->mLevel = 51;
+            return;
+        }
+        if (nextLevel >= 51 && nextLevel <= 60) {
+            if (nextLevel == 55) {
+                mApp->mPlayerInfo->SetFlag(1 << 20, true);
+            } else if (nextLevel != 60) {
+                mApp->mPlayerInfo->AddCoins(300);
+            }
             mApp->mPlayerInfo->SaveDetails();
+            mApp->KillAwardScreen();
+            mApp->PreNewGame(GameMode::GAMEMODE_ADVENTURE, false);
             return;
         }
-        if (preLevel == 60) {
-            // 6-10 触发通关二周目与金向日葵奖励
-            mApp->mPlayerInfo->mLevel = 50;
+        if (nextLevel >= 61) {
+            mApp->mPlayerInfo->mLevel = 51;
             old_AwardScreen_StartButtonPressed(this);
             return;
         }
-        old_AwardScreen_StartButtonPressed(this);
-        return;
     }
     old_AwardScreen_StartButtonPressed(this);
 }

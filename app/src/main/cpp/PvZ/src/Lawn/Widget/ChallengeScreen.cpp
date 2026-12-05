@@ -918,8 +918,6 @@ void ChallengeScreen::DrawButton(Graphics *g, int theChallengeIndex, int theChal
     Font *aFont = Sexy::FONT_DWARVENTODCRAFT24;
     if (SelectionToNetplayMode(mPage, theChallengeIndex) == GAMEMODE_MP_VS_LEGACY_MODE) {
         aFont = addonFonts.JN_BOBO_HEI32;
-    } else if (aDef.mChallengeMode == GameMode::GAMEMODE_SURVIVAL_ENDLESS_STAGE_6 && addonFonts.JN_BOBO_HEI24 != nullptr) {
-        aFont = addonFonts.JN_BOBO_HEI24;
     }
     Color aTextColor = mSelectedChallengeIndex == theChallengeIndex && theChallengeIndex != mUnlockChallengeIndex ? Color(22, 221, 45) : Color::White;
     pvzstl::string aName = TodStringTranslate(aDef.mChallengeName);
