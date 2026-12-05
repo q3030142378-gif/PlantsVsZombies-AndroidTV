@@ -1689,7 +1689,7 @@ void Board::UpdateSunSpawning() {
     mNumSunsFallen++;
     mSunCountDown = std::min(SUN_COUNTDOWN_MAX, SUN_COUNTDOWN + mNumSunsFallen * 10) + Rand(SUN_COUNTDOWN_RANGE);
     CoinType aSunType = mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_SUNNY_DAY ? CoinType::COIN_LARGESUN : CoinType::COIN_SUN;
-    if ((mApp->mGameMode == GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) {
+    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) {
         mSunCountDown = 2 * mSunCountDown / 3;
     }
     if (mApp->IsCoopMode() && (Sexy::Rand(2) == 0)) { // 结盟模式 50% 概率掉落双倍阳光
@@ -1862,7 +1862,7 @@ void Board::DrawCoverLayer(Sexy::Graphics *g, int theRow) {
         // 绘制栏杆和电线杆
         switch (mBackground) {
             case BackgroundType::BACKGROUND_1_DAY: // 前院白天
-                if ((mApp->(mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) || (mApp->IsAdventureMode() && mLevel == 55))) {
+                if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) {
                     // 在重型武器关卡中不绘制栏杆。
                     return;
                 }
@@ -4368,7 +4368,7 @@ int Board::GetNumWavesPerFlag() const {
     }
 
     // 额外添加一段判断逻辑，判断关卡代码20且波数少于10的情况
-    if ((mApp->(mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) || (mApp->IsAdventureMode() && mLevel == 55)) && mNumWaves < 10) {
+    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) && mNumWaves < 10) {
         return mNumWaves;
     }
 
@@ -5212,7 +5212,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount, int thePlayerInd
         return;
     }
 
-    if (mApp->mGameMode == GAMEMODE_CHALLENGE_ZOMBIQUARIUM || (mApp->mGameMode == GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) {
+    if (mApp->mGameMode == GAMEMODE_CHALLENGE_ZOMBIQUARIUM || (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) {
         return;
     }
 
