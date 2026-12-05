@@ -608,9 +608,7 @@ public:
         reinterpret_cast<void (*)(Board *, bool)>(Board_SetDanceModeAddr)(this, theEnableDance);
     }
     void SetJacksonDanceMode(bool theEnableDance);
-    bool ChooseSeedsOnCurrentLevel() {
-        return reinterpret_cast<bool (*)(Board *)>(Board_ChooseSeedsOnCurrentLevelAddr)(this);
-    }
+    bool ChooseSeedsOnCurrentLevel();
     bool RowCanHaveZombies(int theRow) {
         return reinterpret_cast<bool (*)(Board *, int)>(Board_RowCanHaveZombiesAddr)(this, theRow);
     }
@@ -974,6 +972,7 @@ inline void (*old_Board_AddedToManager)(Board *, Sexy::WidgetManager *);
 inline void (*old_Board_RemovedFromManager)(Board *, Sexy::WidgetManager *);
 
 inline void (*old_Board_InitLevel)(Board *board);
+inline bool (*old_Board_ChooseSeedsOnCurrentLevel)(Board *board);
 inline void (*old_Board_InitSurvivalStage)(Board *board);
 
 inline void (*old_Board_ButtonDepress)(Board *board, int id);
