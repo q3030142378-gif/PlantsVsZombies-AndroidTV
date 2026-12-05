@@ -4913,17 +4913,32 @@ void Board::PickZombieWaves() {
             default: break;
         }
         if (listPtr != nullptr) {
+            memset(mZombieAllowed, 0, sizeof(mZombieAllowed));
+            for (int j = 0; j < listLen; ++j) {
+                mZombieAllowed[listPtr[j]] = true;
+            }
             mNumWaves = waveCount;
-            for (int w = 0; w < mNumWaves; ++w) {
-                int count = (mLevel == 50 || mLevel == 55) ? (2 + (w / 4) + (IsFlagWave(w) ? 4 : 0)) : (1 + (w / 5) + (IsFlagWave(w) ? 3 : 0));
-                if (count > MAX_ZOMBIES_IN_WAVE - 1) count = MAX_ZOMBIES_IN_WAVE - 1;
-                for (int k = 0; k < count; ++k) {
-                    int maxIdx = (w < 4) ? std::min(listLen, 3) : listLen;
-                    ZombieType zt = listPtr[Rand(maxIdx)];
-                    if (k == 0 && IsFlagWave(w)) zt = ZombieType::ZOMBIE_FLAG;
-                    mZombiesInWave[w][k] = zt;
+            ZombiePicker zombiePicker{};
+            ZombiePickerInit(&zombiePicker);
+            for (int i = 0; i < mNumWaves; ++i) {
+                ZombiePickerInitForWave(&zombiePicker);
+                mZombiesInWave[i][0] = ZombieType::ZOMBIE_INVALID;
+                bool isFlagWave = IsFlagWave(i);
+                int &aZombiePoints = zombiePicker.mZombiePoints;
+                aZombiePoints = (mLevel == 50 || mLevel == 55) ? (i * 4 / 5 + 2) : (i * 2 / 5 + 1);
+                if (isFlagWave) {
+                    int num2 = std::min(zombiePicker.mZombiePoints, 8);
+                    zombiePicker.mZombiePoints = (int)(zombiePicker.mZombiePoints * 2.5f);
+                    ZombieType filler = mZombieAllowed[ZombieType::ZOMBIE_NORMAL] ? ZombieType::ZOMBIE_NORMAL : ZombieType::ZOMBIE_TRAFFIC_CONE;
+                    for (int k = 0; k < num2; ++k) {
+                        PutZombieInWave(filler, i, &zombiePicker);
+                    }
+                    PutZombieInWave(ZombieType::ZOMBIE_FLAG, i, &zombiePicker);
                 }
-                mZombiesInWave[w][count] = ZombieType::ZOMBIE_INVALID;
+                while (aZombiePoints > 0 && zombiePicker.mZombieCount < MAX_ZOMBIES_IN_WAVE) {
+                    ZombieType aZombieType = PickZombieType(aZombiePoints, i, &zombiePicker);
+                    PutZombieInWave(aZombieType, i, &zombiePicker);
+                }
             }
             return;
         }
@@ -5030,18 +5045,21 @@ ZombieType Board::PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePi
             continue;
         }
 
-        // 旗帜僵尸、飞贼僵尸仍然走原来的特殊生成路径。
-        if (type == ZombieType::ZOMBIE_FLAG || type == ZombieType::ZOMBIE_BUNGEE) {
+        if (type == ZombieType::ZOMBIE_FLAG || (type == ZombieType::ZOMBIE_BUNGEE && !(mApp->IsAdventureMode() && mLevel == 50))) {
             continue;
         }
 
         ZombieDefinition &aZombieDef = GetZombieDefinition(ZombieType(type));
-        if (aZombieDef.mPickWeight <= 0 || aZombieDef.mZombieValue > theZombiePoints) {
+        int aWeight = aZombieDef.mPickWeight;
+        if (mApp->IsAdventureMode() && mLevel == 50 && type == ZombieType::ZOMBIE_IMP && aWeight <= 0) {
+            aWeight = 1000;
+        }
+        if (aWeight <= 0 || aZombieDef.mZombieValue > theZombiePoints) {
             continue;
         }
 
         aZombieWeightArray[aCount].mItem = type;
-        aZombieWeightArray[aCount].mWeight = aZombieDef.mPickWeight;
+        aZombieWeightArray[aCount].mWeight = aWeight;
         ++aCount;
     }
 

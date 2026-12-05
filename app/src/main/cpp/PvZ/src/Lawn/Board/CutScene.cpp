@@ -18,6 +18,7 @@
  */
 
 #include "PvZ/Lawn/Board/CutScene.h"
+#include "PvZ/Lawn/System/PlayerInfo.h"
 #include "PvZ/Lawn/Board/Board.h"
 #include "PvZ/Lawn/Board/Challenge.h"
 #include "PvZ/Lawn/Board/Coin.h"
@@ -63,6 +64,18 @@ void CutScene::Update() {
         }
     }
 
+    if (mApp->IsAdventureMode() && mBoard != nullptr && mApp->mPlayerInfo != nullptr) {
+        int realLevel = mBoard->mLevel;
+        if (realLevel == 50 || realLevel == 60) {
+            int spoof = (realLevel == 50) ? 48 : 50;
+            mBoard->mLevel = spoof;
+            mApp->mPlayerInfo->mLevel = spoof;
+            old_CutScene_Update(this);
+            mBoard->mLevel = realLevel;
+            mApp->mPlayerInfo->mLevel = realLevel;
+            return;
+        }
+    }
     old_CutScene_Update(this);
 }
 
@@ -80,14 +93,41 @@ void CutScene::AddFlowerPots() {
 }
 
 void CutScene::StartLevelIntroHook() {
-    old_CutScene_StartLevelIntro(this);
-    if (mApp->IsAdventureMode() && mBoard != nullptr) {
-        if (mBoard->mLevel == 51) {
-            mApp->CrazyDaveTalkIndex(6100);
-        } else if (mBoard->mLevel == 55) {
-            mApp->CrazyDaveTalkIndex(6500);
+    if (mApp->IsAdventureMode() && mBoard != nullptr && mApp->mPlayerInfo != nullptr) {
+        int realLevel = mBoard->mLevel;
+        if (realLevel == 50) {
+            mBoard->mLevel = 48;
+            mApp->mPlayerInfo->mLevel = 48;
+            old_CutScene_StartLevelIntro(this);
+            mBoard->mLevel = 50;
+            mApp->mPlayerInfo->mLevel = 50;
+            return;
+        } else if (realLevel == 51) {
+            mBoard->mLevel = 41;
+            mApp->mPlayerInfo->mLevel = 41;
+            old_CutScene_StartLevelIntro(this);
+            mBoard->mLevel = 51;
+            mApp->mPlayerInfo->mLevel = 51;
+            mCrazyDaveDialogStart = 6100;
+            return;
+        } else if (realLevel == 55) {
+            mBoard->mLevel = 45;
+            mApp->mPlayerInfo->mLevel = 45;
+            old_CutScene_StartLevelIntro(this);
+            mBoard->mLevel = 55;
+            mApp->mPlayerInfo->mLevel = 55;
+            mCrazyDaveDialogStart = 6500;
+            return;
+        } else if (realLevel == 60) {
+            mBoard->mLevel = 50;
+            mApp->mPlayerInfo->mLevel = 50;
+            old_CutScene_StartLevelIntro(this);
+            mBoard->mLevel = 60;
+            mApp->mPlayerInfo->mLevel = 60;
+            return;
         }
     }
+    old_CutScene_StartLevelIntro(this);
 }
 
 bool CutScene::Is2x2Zombie(ZombieType theZombieType) {
