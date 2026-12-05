@@ -1448,6 +1448,8 @@ inline void *AwardScreen_MouseUpAddr;
 inline void *AwardScreen_StartButtonPressedAddr;
 inline void *AwardScreen_DrawAddr;
 inline void *AwardScreen_IsPaperNoteAddr;
+inline void *AwardScreen_DrawBottomAddr;
+inline void *LawnApp_GetAwardSeedForLevelAddr;
 inline void *Sexy_DefaultPlayerInfo_SaveDetailsAddr;
 inline void *Sexy_DefaultPlayerInfo_GetIdAddr;
 inline void *LawnPlayerInfo_GetFlagAddr;
