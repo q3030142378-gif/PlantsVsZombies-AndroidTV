@@ -2278,3 +2278,20 @@ void LawnApp::MakeNewBoard() {
         mWidgetManager->SetFocus(mBoard);
     }
 }
+
+SeedType LawnApp::GetAwardSeedForLevel(int theLevel) {
+    if (gAwardSeedLevelOverride >= 0) {
+        theLevel = gAwardSeedLevelOverride;
+    }
+    switch (theLevel) {
+        case 50: return SeedType::SEED_GATLINGPEA;
+        case 51: return SeedType::SEED_TWINSUNFLOWER;
+        case 52: return SeedType::SEED_GLOOMSHROOM;
+        case 53: return SeedType::SEED_CATTAIL;
+        case 55: return SeedType::SEED_WINTERMELON;
+        case 56: return SeedType::SEED_GOLD_MAGNET;
+        case 57: return SeedType::SEED_SPIKEROCK;
+        case 58: return SeedType::SEED_COBCANNON;
+        default: return old_LawnApp_GetAwardSeedForLevel(this, theLevel);
+    }
+}
