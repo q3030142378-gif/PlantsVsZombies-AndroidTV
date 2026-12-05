@@ -371,6 +371,7 @@ inline void *LawnApp_LoadingThreadProcAddr;
 inline void *LawnApp_IsChallengeWithoutSeedBankAddr;
 inline void *LawnApp_GetPottedPlantByIndexAddr;
 inline void *LawnApp_CrazyDaveStopTalkingAddr;
+inline void *LawnApp_CrazyDaveTalkIndexAddr;
 inline void *LawnApp_NextTestDialogAddr;
 inline void *LawnApp_EarnedGoldTrophyAddr;
 inline void *LawnApp_RemoveReanimationAddr;
