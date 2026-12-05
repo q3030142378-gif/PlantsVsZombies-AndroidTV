@@ -73,7 +73,21 @@ void CutScene::UpdatePlantsWon() {}
 
 
 void CutScene::AddFlowerPots() {
+    if (mApp->IsAdventureMode() && mBoard->mLevel == 55) {
+        return; // 6-5 重装兵器不放花盆
+    }
     old_CutScene_AddFlowerPots(this);
+}
+
+void CutScene::StartLevelIntroHook() {
+    old_CutScene_StartLevelIntro(this);
+    if (mApp->IsAdventureMode() && mBoard != nullptr) {
+        if (mBoard->mLevel == 51) {
+            mApp->CrazyDaveTalkIndex(6100);
+        } else if (mBoard->mLevel == 55) {
+            mApp->CrazyDaveTalkIndex(6500);
+        }
+    }
 }
 
 bool CutScene::Is2x2Zombie(ZombieType theZombieType) {

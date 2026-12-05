@@ -108,7 +108,7 @@ void Challenge::_destructor() {
 
     old_Challenge_Delete(this);
 
-    if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && heavyWeaponAccel) {
+    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mBoard->mLevel == 55)) && heavyWeaponAccel) {
         Native::BridgeApp *bridgeApp = Native::BridgeApp::getSingleton();
         JNIEnv *env = bridgeApp->getJNIEnv();
         jobject activity = bridgeApp->mNativeApp->getActivity();
@@ -359,7 +359,7 @@ void Challenge::Update() {
     if (aGameMode == GAMEMODE_CHALLENGE_LAST_STAND) {
         LastStandUpdate();
     }
-    if (aGameMode == GAMEMODE_CHALLENGE_HEAVY_WEAPON) {
+    if (aGameMode == GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mBoard->mLevel == 55)) {
         HeavyWeaponUpdate();
     }
 
@@ -680,7 +680,7 @@ void Challenge::InitLevel() {
 void Challenge::StartLevel() {
     old_Challenge_StartLevel(this);
 
-    if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && heavyWeaponAccel) {
+    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mBoard->mLevel == 55)) && heavyWeaponAccel) {
         Native::BridgeApp *bridgeApp = Native::BridgeApp::getSingleton();
         JNIEnv *env = bridgeApp->getJNIEnv();
         jobject activity = bridgeApp->mNativeApp->getActivity();

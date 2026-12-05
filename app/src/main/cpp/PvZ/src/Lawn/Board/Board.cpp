@@ -944,7 +944,7 @@ void Board::DrawFadeOut(Sexy::Graphics *g) {
     }
 
     int theAlpha = TodAnimateCurve(200, 0, mBoardFadeOutCounter, 0, 255, TodCurves::CURVE_LINEAR);
-    if (mLevel == 9 || mLevel == 19 || mLevel == 29 || mLevel == 39 || mLevel == 49) {
+    if (mLevel == 9 || mLevel == 19 || mLevel == 29 || mLevel == 39 || mLevel == 49 || mLevel == 59) {
         Color theColor = {0, 0, 0, theAlpha};
         g->SetColor(theColor);
     } else {
@@ -1568,6 +1568,21 @@ void Board::GameButtonUp(GamepadButton theButton, int thePlayerIndex, unsigned i
 }
 
 Coin *Board::AddCoin(int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion) {
+    if (mApp->IsAdventureMode() && mLevel >= 50 && mLevel <= 59) {
+        const bool isAwardDrop = (theCoinMotion == CoinMotion::COIN_MOTION_FROM_BOSS)
+            || (theCoinType == CoinType::COIN_FINAL_SEED_PACKET || theCoinType == CoinType::COIN_TROPHY || theCoinType == CoinType::COIN_AWARD_MONEY_BAG
+                || theCoinType == CoinType::COIN_AWARD_SILVER_SUNFLOWER || theCoinType == CoinType::COIN_AWARD_GOLD_SUNFLOWER || theCoinType == CoinType::COIN_NOTE
+                || theCoinType == CoinType::COIN_ALMANAC || theCoinType == CoinType::COIN_AWARD_PRESENT || theCoinType == CoinType::COIN_PRESENT_PLANT);
+        if (isAwardDrop) {
+            if (mLevel == 54) {
+                theCoinType = CoinType::COIN_ALMANAC;
+            } else if (mLevel == 59) {
+                theCoinType = CoinType::COIN_NOTE;
+            } else {
+                theCoinType = CoinType::COIN_AWARD_MONEY_BAG;
+            }
+        }
+    }
     const bool aIsSun = theCoinType == CoinType::COIN_SUN || theCoinType == CoinType::COIN_SMALLSUN || theCoinType == CoinType::COIN_LARGESUN || theCoinType == CoinType::COIN_MINISUN
         || theCoinType == CoinType::COIN_COOP_DOUBLE_SUN;
     if (mApp->IsCoopMode() && IsRemoteServer() && aIsSun) {
@@ -1836,6 +1851,28 @@ void Board::DrawCoverLayer(Sexy::Graphics *g, int theRow) {
 }
 
 void Board::PickBackground() {
+    if ((mApp->IsAdventureMode() && mLevel >= 51 && mLevel <= 60) || mApp->mGameMode == GameMode::GAMEMODE_SURVIVAL_ENDLESS_STAGE_6) {
+        mBackground = BackgroundType::BACKGROUND_6_BOSS;
+        LoadBackgroundImages();
+        for (int i = 0; i < 5; i++) {
+            mPlantRow[i] = PlantRowType::PLANTROW_NORMAL;
+        }
+        mPlantRow[5] = PlantRowType::PLANTROW_DIRT;
+        InitCoverLayer();
+        SetGrids();
+        return;
+    }
+    if (mApp->IsAdventureMode() && mLevel == 50) {
+        mBackground = BackgroundType::BACKGROUND_5_ROOF;
+        LoadBackgroundImages();
+        for (int i = 0; i < 5; i++) {
+            mPlantRow[i] = PlantRowType::PLANTROW_NORMAL;
+        }
+        mPlantRow[5] = PlantRowType::PLANTROW_DIRT;
+        InitCoverLayer();
+        SetGrids();
+        return;
+    }
     // 用于控制关卡的场地选取。可选择以下场地：前院白天/夜晚，泳池白天/夜晚，屋顶白天/夜晚
     if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_BUTTERED_POPCORN) {
         mBackground = BackgroundType::BACKGROUND_3_POOL;
@@ -4838,6 +4875,52 @@ void Board::PutZombieInWave(ZombieType theZombieType, int theWaveNumber, ZombieP
 void Board::PickZombieWaves() {
     mZombieWavesReady = !(mApp->IsCoopMode() && IsOnlineModeActive() && IsRemoteClientOrViewer());
 
+    if (mApp->IsAdventureMode() && mLevel >= 50 && mLevel <= 59 && !IsLevelDataLoaded()) {
+        int waveCount = 30;
+        const ZombieType *listPtr = nullptr;
+        int listLen = 0;
+
+        static constexpr ZombieType w50[] = {ZombieType::ZOMBIE_NORMAL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_BUNGEE, ZombieType::ZOMBIE_LADDER, ZombieType::ZOMBIE_CATAPULT, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_IMP};
+        static constexpr ZombieType w51[] = {ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_POLEVAULTER, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_NORMAL};
+        static constexpr ZombieType w52[] = {ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_NORMAL};
+        static constexpr ZombieType w53[] = {ZombieType::ZOMBIE_GIGA_POLEVAULTER, ZombieType::ZOMBIE_POLEVAULTER, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_LADDER, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_NORMAL};
+        static constexpr ZombieType w54[] = {ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_GIGA_POLEVAULTER, ZombieType::ZOMBIE_ZAMBONI, ZombieType::ZOMBIE_NORMAL};
+        static constexpr ZombieType w55[] = {ZombieType::ZOMBIE_ZAMBONI, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_POLEVAULTER, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_NORMAL};
+        static constexpr ZombieType w56[] = {ZombieType::ZOMBIE_EXPLORER, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_GIGA_POLEVAULTER, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_NORMAL};
+        static constexpr ZombieType w57[] = {ZombieType::ZOMBIE_ZOMBLOB, ZombieType::ZOMBIE_EXPLORER, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_NORMAL};
+        static constexpr ZombieType w58[] = {ZombieType::ZOMBIE_DOGWALKER, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_EXPLORER, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_NORMAL};
+        static constexpr ZombieType w59[] = {ZombieType::ZOMBIE_GIGA_GARGANTUAR, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_REDEYE_GARGANTUAR, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_ZOMBLOB, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_NORMAL};
+
+        switch (mLevel) {
+            case 50: waveCount = 40; listPtr = w50; listLen = std::size(w50); break;
+            case 51: waveCount = 30; listPtr = w51; listLen = std::size(w51); break;
+            case 52: waveCount = 30; listPtr = w52; listLen = std::size(w52); break;
+            case 53: waveCount = 30; listPtr = w53; listLen = std::size(w53); break;
+            case 54: waveCount = 40; listPtr = w54; listLen = std::size(w54); break;
+            case 55: waveCount = 20; listPtr = w55; listLen = std::size(w55); break;
+            case 56: waveCount = 40; listPtr = w56; listLen = std::size(w56); break;
+            case 57: waveCount = 40; listPtr = w57; listLen = std::size(w57); break;
+            case 58: waveCount = 40; listPtr = w58; listLen = std::size(w58); break;
+            case 59: waveCount = 40; listPtr = w59; listLen = std::size(w59); break;
+            default: break;
+        }
+        if (listPtr != nullptr) {
+            mNumWaves = waveCount;
+            for (int w = 0; w < mNumWaves; ++w) {
+                int count = (mLevel == 55) ? (2 + (w / 4) + (IsFlagWave(w) ? 4 : 0)) : (1 + (w / 5) + (IsFlagWave(w) ? 3 : 0));
+                if (count > MAX_ZOMBIES_IN_WAVE - 1) count = MAX_ZOMBIES_IN_WAVE - 1;
+                for (int k = 0; k < count; ++k) {
+                    int maxIdx = (w < 4) ? std::min(listLen, 3) : listLen;
+                    ZombieType zt = listPtr[Rand(maxIdx)];
+                    if (k == 0 && IsFlagWave(w)) zt = ZombieType::ZOMBIE_FLAG;
+                    mZombiesInWave[w][k] = zt;
+                }
+                mZombiesInWave[w][count] = ZombieType::ZOMBIE_INVALID;
+            }
+            return;
+        }
+    }
+
     // 有问题，在111和115里，冒险中锤僵尸的mNumWaves从8变6了
     if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_BUTTERED_POPCORN && !IsLevelDataLoaded()) {
         mNumWaves = 20;
@@ -7250,7 +7333,7 @@ void Board::FadeOutLevel() {
             GrantAchievement(AchievementType::ACHIEVEMENT_CLOSESHAVE, true);
         }
     }
-    if (mLevel == 50) {
+    if (mLevel == 60) {
         GrantAchievement(AchievementType::ACHIEVEMENT_HOME_SECURITY, true);
     }
 
