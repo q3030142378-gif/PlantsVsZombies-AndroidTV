@@ -1438,6 +1438,20 @@ bool LawnApp::HasSeedType(SeedType theSeedType, bool theIsZombie) {
             return true;
         }
     }
+    if (!theIsZombie && mPlayerInfo != nullptr) {
+        int advLvl = mPlayerInfo->GetLevel();
+        bool beatAdv = HasFinishedAdventure();
+        if ((theSeedType == SeedType::SEED_GATLINGPEA && (beatAdv || advLvl >= 51))
+            || (theSeedType == SeedType::SEED_TWINSUNFLOWER && (beatAdv || advLvl >= 52))
+            || (theSeedType == SeedType::SEED_GLOOMSHROOM && (beatAdv || advLvl >= 53))
+            || (theSeedType == SeedType::SEED_CATTAIL && (beatAdv || advLvl >= 54))
+            || (theSeedType == SeedType::SEED_WINTERMELON && (beatAdv || advLvl >= 56))
+            || (theSeedType == SeedType::SEED_GOLD_MAGNET && (beatAdv || advLvl >= 57))
+            || (theSeedType == SeedType::SEED_SPIKEROCK && (beatAdv || advLvl >= 58))
+            || (theSeedType == SeedType::SEED_COBCANNON && (beatAdv || advLvl >= 59))) {
+            return true;
+        }
+    }
     return old_LawnApp_HasSeedType(this, theSeedType, theIsZombie);
 }
 
@@ -2323,4 +2337,12 @@ SeedType LawnApp::GetAwardSeedForLevel(int theLevel) {
         case 58: return SeedType::SEED_COBCANNON;
         default: return old_LawnApp_GetAwardSeedForLevel(this, theLevel);
     }
+}
+
+
+bool LawnApp::IsFirstTimeAdventureModeHook() {
+    if (IsAdventureMode() && ((mBoard != nullptr && mBoard->mLevel >= 50 && mBoard->mLevel <= 59) || (gLastWonAdventureLevel >= 50 && gLastWonAdventureLevel <= 59))) {
+        return true;
+    }
+    return old_LawnApp_IsFirstTimeAdventureMode(this);
 }
