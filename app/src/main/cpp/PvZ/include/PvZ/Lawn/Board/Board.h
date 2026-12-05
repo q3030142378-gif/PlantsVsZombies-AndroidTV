@@ -486,6 +486,7 @@ public:
     void LoadBackgroundImages() {
         reinterpret_cast<void (*)(Board *)>(Board_LoadBackgroundImagesAddr)(this);
     }
+    bool HasConveyorBeltSeedBankHook(int thePlayerIndex);
     bool HasConveyorBeltSeedBank(int thePlayerIndex) {
         return reinterpret_cast<bool (*)(Board *, int)>(Board_HasConveyorBeltSeedBankAddr)(this, thePlayerIndex);
     }
@@ -1016,6 +1017,7 @@ inline int (*old_Board_GetNumSeedsInBank)(Board *, bool);
 
 inline void (*old_Board_Draw)(Board *, Sexy::Graphics *g);
 
+inline bool (*old_Board_HasConveyorBeltSeedBank)(Board *board, int thePlayerIndex);
 inline Coin *(*old_Board_AddCoin)(Board *board, int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion);
 
 inline GridItem *(*old_Board_AddAGraveStone)(Board *board, int gridX, int gridY);
