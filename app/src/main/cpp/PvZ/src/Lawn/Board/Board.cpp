@@ -4982,6 +4982,9 @@ void Board::PickZombieWaves() {
                 }
                 while (aZombiePoints > 0 && zombiePicker.mZombieCount < MAX_ZOMBIES_IN_WAVE) {
                     ZombieType aZombieType = PickZombieType(aZombiePoints, i, &zombiePicker);
+                    if (aZombieType <= ZombieType::ZOMBIE_INVALID || aZombieType >= ZombieType::EXTENDED_NUM_ZOMBIE_TYPES) {
+                        break;
+                    }
                     PutZombieInWave(aZombieType, i, &zombiePicker);
                 }
             }
@@ -5087,7 +5090,8 @@ ZombieType Board::PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePi
             break;
         }
     }
-    if (!hasExtendedZombie) {
+    const bool isCustom510 = (mApp->IsAdventureMode() && (mLevel == 50 || gForceLevel50));
+    if (!hasExtendedZombie && !isCustom510) {
         return old_Board_PickZombieType(this, theZombiePoints, theWaveIndex, theZombiePicker);
     }
 
@@ -5117,6 +5121,9 @@ ZombieType Board::PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePi
     }
 
     if (aCount <= 0) {
+        if (isCustom510 || hasExtendedZombie) {
+            return ZombieType::ZOMBIE_INVALID;
+        }
         return old_Board_PickZombieType(this, theZombiePoints, theWaveIndex, theZombiePicker);
     }
 
