@@ -962,7 +962,7 @@ void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
                         SeedType::SEED_MARIGOLD,
                         SeedType::SEED_MELONPULT,
                     };
-                    SeedType aSeed = kWorld5Seeds[Rand(std::size(kWorld5Seeds))];
+                    SeedType aSeed = kWorld5Seeds[Rand(static_cast<int>(std::size(kWorld5Seeds)))];
                     aSeedBank->AddSeed(aSeed, false);
                 }
             }
