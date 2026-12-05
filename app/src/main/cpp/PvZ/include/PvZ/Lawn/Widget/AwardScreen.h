@@ -40,11 +40,17 @@ public:
 
     void MouseDown(int x, int y, int theClickCount);
     void MouseUp(int x, int y, int theClickCount);
+    void Draw(Sexy::Graphics *g);
+    bool IsPaperNote();
+    void StartButtonPressedHook();
 };
 
 
 inline void (*old_AwardScreen_MouseDown)(AwardScreen *awardScreen, int x, int y, int theClickCount);
 
 inline void (*old_AwardScreen_MouseUp)(AwardScreen *awardScreen, int x, int y, int theClickCount);
+inline void (*old_AwardScreen_Draw)(AwardScreen *awardScreen, Sexy::Graphics *g);
+inline bool (*old_AwardScreen_IsPaperNote)(AwardScreen *awardScreen);
+inline void (*old_AwardScreen_StartButtonPressed)(AwardScreen *awardScreen);
 
 #endif // PVZ_LAWN_WIDGET_AWARD_SCREEN_H
