@@ -1425,6 +1425,8 @@ bool LoadGameMain() {
     AwardScreen_StartButtonPressedAddr = GetLibGameMain().GetSymbol("_ZN11AwardScreen18StartButtonPressedEv");
     AwardScreen_DrawAddr = GetLibGameMain().GetSymbol("_ZN11AwardScreen4DrawEPN4Sexy8GraphicsE");
     AwardScreen_IsPaperNoteAddr = GetLibGameMain().GetSymbol("_ZN11AwardScreen11IsPaperNoteEv");
+    AwardScreen_DrawBottomAddr = GetLibGameMain().GetSymbol("_ZN11AwardScreen10DrawBottomEPN4Sexy8GraphicsERKSsS4_S4_");
+    LawnApp_GetAwardSeedForLevelAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp20GetAwardSeedForLevelEi");
     Sexy_DefaultPlayerInfo_SaveDetailsAddr = GetLibGameMain().GetSymbol("_ZN4Sexy17DefaultPlayerInfo11SaveDetailsEv");
     Sexy_DefaultPlayerInfo_GetIdAddr = GetLibGameMain().GetSymbol("_ZN4Sexy17DefaultPlayerInfo5GetIdEv");
     LawnPlayerInfo_GetLevelAddr = GetLibGameMain().GetSymbol("_ZN14LawnPlayerInfo8GetLevelEv");

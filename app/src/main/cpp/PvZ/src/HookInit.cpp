@@ -606,6 +606,9 @@ void InitHookFunction() {
     homura::HookFunc(AwardScreen_DrawAddr, &AwardScreen::Draw, &old_AwardScreen_Draw);
     homura::HookFunc(AwardScreen_IsPaperNoteAddr, &AwardScreen::IsPaperNote, &old_AwardScreen_IsPaperNote);
     homura::HookFunc(AwardScreen_StartButtonPressedAddr, &AwardScreen::StartButtonPressedHook, &old_AwardScreen_StartButtonPressed);
+    homura::HookFunc(AwardScreen_DrawBottomAddr, &AwardScreen::DrawBottom, &old_AwardScreen_DrawBottom);
+    homura::HookFunc(LawnApp_GetAwardSeedForLevelAddr, &LawnApp::GetAwardSeedForLevel, &old_LawnApp_GetAwardSeedForLevel);
+    homura::HookFunc(Board_ChooseSeedsOnCurrentLevelAddr, &Board::ChooseSeedsOnCurrentLevel, &old_Board_ChooseSeedsOnCurrentLevel);
 
 
     homura::HookFunc(VSSetupMenu_VSSetupMenuAddr, &VSSetupMenu::_constructor, &old_VSSetupMenu_Constructor);
