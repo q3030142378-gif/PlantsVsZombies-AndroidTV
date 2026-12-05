@@ -619,7 +619,7 @@ void Board::ProcessDeleteQueue() {
 }
 
 bool Board::HasConveyorBeltSeedBankHook(int thePlayerIndex) {
-    if (mApp->IsAdventureMode() && mLevel == 50) {
+    if (mApp->IsAdventureMode() && (mLevel == 50 || gForceLevel50)) {
         return true;
     }
     return old_Board_HasConveyorBeltSeedBank(this, thePlayerIndex);
@@ -634,12 +634,14 @@ bool Board::ChooseSeedsOnCurrentLevel() {
 
 void Board::InitLevel() {
     if (mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
-        if (mLevel == 50) {
+        if (mLevel == 50 || gForceLevel50) {
             mLevel = 10;
             mApp->mPlayerInfo->mLevel = 10;
             old_Board_InitLevel(this);
-            mLevel = 50;
-            mApp->mPlayerInfo->mLevel = 50;
+            if (!gForceLevel50) {
+                mLevel = 50;
+                mApp->mPlayerInfo->mLevel = 50;
+            }
             mBackground = BackgroundType::BACKGROUND_5_ROOF;
             for (int row = 0; row < 5; ++row) {
                 mPlantRow[row] = PlantRowType::PLANTROW_NORMAL;
@@ -1912,7 +1914,7 @@ void Board::PickBackground() {
         SetGrids();
         return;
     }
-    if (mApp->IsAdventureMode() && mLevel == 50) {
+    if (mApp->IsAdventureMode() && (mLevel == 50 || gForceLevel50)) {
         mBackground = BackgroundType::BACKGROUND_5_ROOF;
         LoadBackgroundImages();
         for (int i = 0; i < 5; i++) {
@@ -4925,7 +4927,8 @@ void Board::PutZombieInWave(ZombieType theZombieType, int theWaveNumber, ZombieP
 void Board::PickZombieWaves() {
     mZombieWavesReady = !(mApp->IsCoopMode() && IsOnlineModeActive() && IsRemoteClientOrViewer());
 
-    if (mApp->IsAdventureMode() && mLevel >= 50 && mLevel <= 59 && !IsLevelDataLoaded()) {
+    int effLevel = gForceLevel50 ? 50 : mLevel;
+    if (mApp->IsAdventureMode() && effLevel >= 50 && effLevel <= 59 && !IsLevelDataLoaded()) {
         int waveCount = 30;
         const ZombieType *listPtr = nullptr;
         int listLen = 0;
@@ -4941,7 +4944,7 @@ void Board::PickZombieWaves() {
         static constexpr ZombieType w58[] = {ZombieType::ZOMBIE_DOGWALKER, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_EXPLORER, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_NORMAL};
         static constexpr ZombieType w59[] = {ZombieType::ZOMBIE_GIGA_GARGANTUAR, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_REDEYE_GARGANTUAR, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_ZOMBLOB, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_NORMAL};
 
-        switch (mLevel) {
+        switch (effLevel) {
             case 50: waveCount = 40; listPtr = w50; listLen = std::size(w50); break;
             case 51: waveCount = 30; listPtr = w51; listLen = std::size(w51); break;
             case 52: waveCount = 30; listPtr = w52; listLen = std::size(w52); break;
@@ -4967,7 +4970,7 @@ void Board::PickZombieWaves() {
                 mZombiesInWave[i][0] = ZombieType::ZOMBIE_INVALID;
                 bool isFlagWave = IsFlagWave(i);
                 int &aZombiePoints = zombiePicker.mZombiePoints;
-                aZombiePoints = (mLevel == 50 || mLevel == 55) ? (i * 4 / 5 + 2) : (i * 2 / 5 + 1);
+                aZombiePoints = (effLevel == 50 || effLevel == 55) ? (i * 4 / 5 + 2) : (i * 2 / 5 + 1);
                 if (isFlagWave) {
                     int num2 = std::min(zombiePicker.mZombiePoints, 8);
                     zombiePicker.mZombiePoints = (int)(zombiePicker.mZombiePoints * 2.5f);
@@ -5095,13 +5098,13 @@ ZombieType Board::PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePi
             continue;
         }
 
-        if (type == ZombieType::ZOMBIE_FLAG || (type == ZombieType::ZOMBIE_BUNGEE && !(mApp->IsAdventureMode() && mLevel == 50))) {
+        if (type == ZombieType::ZOMBIE_FLAG || (type == ZombieType::ZOMBIE_BUNGEE && !(mApp->IsAdventureMode() && (mLevel == 50 || gForceLevel50)))) {
             continue;
         }
 
         ZombieDefinition &aZombieDef = GetZombieDefinition(ZombieType(type));
         int aWeight = aZombieDef.mPickWeight;
-        if (mApp->IsAdventureMode() && mLevel == 50 && type == ZombieType::ZOMBIE_IMP && aWeight <= 0) {
+        if (mApp->IsAdventureMode() && (mLevel == 50 || gForceLevel50) && type == ZombieType::ZOMBIE_IMP && aWeight <= 0) {
             aWeight = 1000;
         }
         if (aWeight <= 0 || aZombieDef.mZombieValue > theZombiePoints) {
