@@ -175,6 +175,7 @@ void InitHookFunction() {
     homura::HookFunc(Board_InitLawnMowersAddr, &Board::InitLawnMowers, &old_Board_InitLawnMowers);
     homura::HookFunc(Board_PickZombieTypeAddr, &Board::PickZombieType, &old_Board_PickZombieType);
     homura::HookFunc(Board_PickZombieWavesAddr, &Board::PickZombieWaves, &old_Board_PickZombieWaves);
+    homura::HookFunc(Board_HasConveyorBeltSeedBankAddr, &Board::HasConveyorBeltSeedBankHook, &old_Board_HasConveyorBeltSeedBank);
     homura::HookFunc(Board_DrawUITopAddr, &Board::DrawUITop, &old_Board_DrawUITop);
     homura::HookFunc(Board_GetShovelButtonRectAddr, &Board::GetShovelButtonRect, &old_Board_GetShovelButtonRect);
     homura::HookFunc(Board_UpdateLevelEndSequenceAddr, &Board::UpdateLevelEndSequence, &old_Board_UpdateLevelEndSequence);
