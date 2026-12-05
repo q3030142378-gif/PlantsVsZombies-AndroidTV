@@ -70,9 +70,11 @@ void AwardScreen::Draw(Sexy::Graphics *g) {
     }
     int lvl = mApp->mPlayerInfo->mLevel;
     if (lvl == 50) {
-        mApp->mPlayerInfo->mLevel = 10;
         old_AwardScreen_Draw(this, g);
-        mApp->mPlayerInfo->mLevel = 50;
+        int coverH = (mStartButton != nullptr) ? (mStartButton->mY - 4) : 480;
+        g->SetColor(Sexy::Color(0, 0, 0));
+        g->FillRect(0, 0, 800, coverH);
+        g->SetColorizeImages(false);
         g->DrawImage(Sexy::IMAGE_ZOMBIE_NOTE, 160, 75);
         Sexy::Rect noteRect(240, 150, 320, 240);
         TodDrawStringWrapped(g, TodStringTranslate("[NOTE_WORLD5_5_10]"), noteRect, Sexy::FONT_BRIANNETOD16, Sexy::Color(20, 20, 20), DrawStringJustification::DS_ALIGN_LEFT, false);
