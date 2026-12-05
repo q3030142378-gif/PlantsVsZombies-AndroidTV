@@ -1147,25 +1147,19 @@ void LawnApp::UpdateApp() {
 }
 
 void LawnApp::ShowAwardScreen(AwardType theAwardType) {
-    if (IsAdventureMode() && mBoard != nullptr && mPlayerInfo != nullptr) {
-        int wonLevel = mBoard->mLevel;
-        if (wonLevel == 50) {
-            if (gPreLevelFlags >= 0) {
-                mPlayerInfo->mFlags = gPreLevelFlags;
-                gPreLevelFlags = -1;
-            }
-            mPlayerInfo->mLevel = 51;
-            old_LawnApp_ShowAwardScreen(this, AwardType::AWARD_FORLEVEL);
-            return;
-        } else if (wonLevel >= 51 && wonLevel <= 59) {
-            mPlayerInfo->mLevel = wonLevel + 1;
-            old_LawnApp_ShowAwardScreen(this, AwardType::AWARD_FORLEVEL);
-            return;
-        } else if (wonLevel == 60) {
-            mPlayerInfo->mLevel = 61;
-            old_LawnApp_ShowAwardScreen(this, theAwardType);
-            return;
+    if (IsAdventureMode() && mPlayerInfo != nullptr && gLastWonAdventureLevel >= 50 && gLastWonAdventureLevel <= 60) {
+        int wonLevel = gLastWonAdventureLevel;
+        gLastWonAdventureLevel = -1;
+        if (wonLevel == 50 && gPreLevelFlags >= 0) {
+            mPlayerInfo->mFlags = gPreLevelFlags;
+            gPreLevelFlags = -1;
         }
+        mPlayerInfo->mLevel = wonLevel + 1;
+        mPlayerInfo->SaveDetails();
+        AwardType aType = (wonLevel == 60) ? theAwardType : AwardType::AWARD_FORLEVEL;
+        old_LawnApp_ShowAwardScreen(this, aType);
+        mPlayerInfo->mLevel = wonLevel + 1;
+        return;
     }
     old_LawnApp_ShowAwardScreen(this, theAwardType);
 }
