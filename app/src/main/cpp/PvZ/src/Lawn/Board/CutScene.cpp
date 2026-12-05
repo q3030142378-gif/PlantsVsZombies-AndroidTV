@@ -67,16 +67,22 @@ void CutScene::Update() {
     if (mApp->IsAdventureMode() && mBoard != nullptr && mApp->mPlayerInfo != nullptr) {
         int realLevel = mBoard->mLevel;
         if (realLevel == 50 || realLevel == 60) {
-            int spoof = (realLevel == 50) ? 48 : 50;
+            int spoof = (realLevel == 50) ? 10 : 50;
             mBoard->mLevel = spoof;
             mApp->mPlayerInfo->mLevel = spoof;
             old_CutScene_Update(this);
             mBoard->mLevel = realLevel;
             mApp->mPlayerInfo->mLevel = realLevel;
+            if (realLevel == 50 && mSeedChoosing) {
+                EndSeedChooser();
+            }
             return;
         }
     }
     old_CutScene_Update(this);
+    if (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55 && mSeedChoosing) {
+        EndSeedChooser();
+    }
 }
 
 
@@ -96,8 +102,8 @@ void CutScene::StartLevelIntroHook() {
     if (mApp->IsAdventureMode() && mBoard != nullptr && mApp->mPlayerInfo != nullptr) {
         int realLevel = mBoard->mLevel;
         if (realLevel == 50) {
-            mBoard->mLevel = 48;
-            mApp->mPlayerInfo->mLevel = 48;
+            mBoard->mLevel = 10;
+            mApp->mPlayerInfo->mLevel = 10;
             old_CutScene_StartLevelIntro(this);
             mBoard->mLevel = 50;
             mApp->mPlayerInfo->mLevel = 50;
