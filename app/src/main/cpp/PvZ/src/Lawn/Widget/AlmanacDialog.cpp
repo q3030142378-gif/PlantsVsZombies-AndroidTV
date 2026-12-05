@@ -53,8 +53,9 @@ GameButton *gZombiePrevButton;
 GameButton *gZombieNextButton;
 int gZombiePage = 0;
 
+constexpr int ALMANAC_PAGE2_FLAG = (1 << 20);
+
 constexpr ZombieType kPage2Zombies[] = {
-    ZombieType::ZOMBIE_REDEYE_GARGANTUAR,
     ZombieType::ZOMBIE_PEA_HEAD,
     ZombieType::ZOMBIE_WALLNUT_HEAD,
     ZombieType::ZOMBIE_JALAPENO_HEAD,
@@ -63,6 +64,13 @@ constexpr ZombieType kPage2Zombies[] = {
     ZombieType::ZOMBIE_TALLNUT_HEAD,
     ZombieType::ZOMBIE_GIGA_FOOTBALL,
     ZombieType::ZOMBIE_SUPER_FAN_IMP,
+    ZombieType::ZOMBIE_GIGA_POLEVAULTER,
+    ZombieType::ZOMBIE_SUNDAY_EDITION,
+    ZombieType::ZOMBIE_EXPLORER,
+    ZombieType::ZOMBIE_ZOMBLOB,
+    ZombieType::ZOMBIE_DOGWALKER,
+    ZombieType::ZOMBIE_REDEYE_GARGANTUAR,
+    ZombieType::ZOMBIE_GIGA_GARGANTUAR,
 };
 constexpr int NUM_PAGE2_ZOMBIES = sizeof(kPage2Zombies) / sizeof(kPage2Zombies[0]);
 
@@ -80,8 +88,15 @@ inline bool IsPage2Zombie(ZombieType theZombieType) {
     return false;
 }
 
-inline void UpdateZombiePageButtons(AlmanacPage thePage) {
-    bool show = (thePage == AlmanacPage::ALMANAC_PAGE_ZOMBIES);
+inline bool IsAlmanacPage2Unlocked(LawnApp *theApp) {
+    if (theApp == nullptr || theApp->mPlayerInfo == nullptr) {
+        return false;
+    }
+    return theApp->mPlayerInfo->GetLevel() > 54 || theApp->mPlayerInfo->GetFlag(ALMANAC_PAGE2_FLAG);
+}
+
+inline void UpdateZombiePageButtons(LawnApp *theApp, AlmanacPage thePage) {
+    bool show = (thePage == AlmanacPage::ALMANAC_PAGE_ZOMBIES) && IsAlmanacPage2Unlocked(theApp);
     if (gZombiePrevButton != nullptr) {
         if (show) {
             gZombiePrevButton->Resize(22, 505, 110, 42);
@@ -202,7 +217,7 @@ void AlmanacDialog::SetPage(AlmanacPage thePage) {
     if (thePage == AlmanacPage::ALMANAC_PAGE_ZOMBIES) {
         gZombiePage = 0;
     }
-    UpdateZombiePageButtons(thePage);
+    UpdateZombiePageButtons(mApp, thePage);
 
     old_AlmanacDialog_SetPage(this, thePage);
 }
@@ -290,12 +305,14 @@ void AlmanacDialog::ButtonDepress(int theId) {
         mApp->KillAlmanacDialog();
     } else if (theId == ALMANAC_BUTTON_ZOMBIE_PREV) {
         gZombiePage = 0;
-        UpdateZombiePageButtons(mOpenPage);
+        UpdateZombiePageButtons(mApp, mOpenPage);
         mApp->PlaySample(Sexy::SOUND_TAP);
     } else if (theId == ALMANAC_BUTTON_ZOMBIE_NEXT) {
-        gZombiePage = 1;
-        UpdateZombiePageButtons(mOpenPage);
-        mApp->PlaySample(Sexy::SOUND_TAP);
+        if (IsAlmanacPage2Unlocked(mApp)) {
+            gZombiePage = 1;
+            UpdateZombiePageButtons(mApp, mOpenPage);
+            mApp->PlaySample(Sexy::SOUND_TAP);
+        }
     }
 }
 
@@ -515,7 +532,7 @@ bool AlmanacDialog::ZombieHasSilhouette(ZombieType theZombieType) const {
 
 bool AlmanacDialog::ZombieIsShown(ZombieType theZombieType) {
     if (IsPage2Zombie(theZombieType)) {
-        return true;
+        return IsAlmanacPage2Unlocked(mApp);
     }
     if (theZombieType < ZombieType::ZOMBIE_NORMAL || theZombieType > ZombieType::ZOMBIE_BOSS) {
         return false;
@@ -666,6 +683,7 @@ void AlmanacDialog::DrawZombies(Graphics *g) {
                 g->mTransY -= 3.0f;
                 break;
             case ZombieType::ZOMBIE_REDEYE_GARGANTUAR:
+            case ZombieType::ZOMBIE_GIGA_GARGANTUAR:
                 g->mTransX += 15.0f;
                 g->mTransY += 17.0f;
                 break;
@@ -676,6 +694,13 @@ void AlmanacDialog::DrawZombies(Graphics *g) {
             case ZombieType::ZOMBIE_SUPER_FAN_IMP:
                 g->mTransX -= 8.0f;
                 g->mTransY -= 7.0f;
+                break;
+            case ZombieType::ZOMBIE_GIGA_POLEVAULTER:
+                g->mTransX += 2.0f;
+                g->mTransY -= 3.0f;
+                break;
+            case ZombieType::ZOMBIE_SUNDAY_EDITION:
+                g->mTransY += 4.0f;
                 break;
             default:
                 break;
@@ -745,6 +770,7 @@ void AlmanacDialog::DrawZombies(Graphics *g) {
                 break;
             case ZombieType::ZOMBIE_GARGANTUAR:
             case ZombieType::ZOMBIE_REDEYE_GARGANTUAR:
+            case ZombieType::ZOMBIE_GIGA_GARGANTUAR:
                 g->mTransY += 30.0f;
                 break;
             case ZombieType::ZOMBIE_FOOTBALL:
