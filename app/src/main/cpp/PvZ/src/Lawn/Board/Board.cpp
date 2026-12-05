@@ -4364,6 +4364,19 @@ void Board::Update() {
     }
 
     UpdateButtons();
+    if (mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr && mLevel >= 50 && mLevel <= 59 && mBoardFadeOutCounter >= 0 && mBoardFadeOutCounter <= 5) {
+        int realLevel = mLevel;
+        gLastWonAdventureLevel = realLevel;
+        mLevel = 2;
+        mApp->mPlayerInfo->mLevel = 2;
+        old_Board_Update(this);
+        mLevel = realLevel;
+        if (mApp->mPlayerInfo->mLevel < realLevel + 1) {
+            mApp->mPlayerInfo->mLevel = realLevel + 1;
+        }
+        vsai::Update(this);
+        return;
+    }
     old_Board_Update(this);
     vsai::Update(this);
 }
