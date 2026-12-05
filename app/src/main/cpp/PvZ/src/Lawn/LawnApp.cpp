@@ -1147,6 +1147,26 @@ void LawnApp::UpdateApp() {
 }
 
 void LawnApp::ShowAwardScreen(AwardType theAwardType) {
+    if (IsAdventureMode() && mBoard != nullptr && mPlayerInfo != nullptr) {
+        int wonLevel = mBoard->mLevel;
+        if (wonLevel == 50) {
+            if (gPreLevelFlags >= 0) {
+                mPlayerInfo->mFlags = gPreLevelFlags;
+                gPreLevelFlags = -1;
+            }
+            mPlayerInfo->mLevel = 51;
+            old_LawnApp_ShowAwardScreen(this, AwardType::AWARD_FORLEVEL);
+            return;
+        } else if (wonLevel >= 51 && wonLevel <= 59) {
+            mPlayerInfo->mLevel = wonLevel + 1;
+            old_LawnApp_ShowAwardScreen(this, AwardType::AWARD_FORLEVEL);
+            return;
+        } else if (wonLevel == 60) {
+            mPlayerInfo->mLevel = 61;
+            old_LawnApp_ShowAwardScreen(this, theAwardType);
+            return;
+        }
+    }
     old_LawnApp_ShowAwardScreen(this, theAwardType);
 }
 
@@ -1921,6 +1941,7 @@ void LawnApp::PreNewGame(GameMode theGameMode, bool theLookForSavedGame) {
         return;
     }
     if (theGameMode == GameMode::GAMEMODE_ADVENTURE && mPlayerInfo != nullptr && mPlayerInfo->mLevel == 50) {
+        gPreLevelFlags = mPlayerInfo->mFlags;
         gForceLevel50 = true;
         mPlayerInfo->mLevel = 10;
         old_LawnApp_PreNewGame(this, theGameMode, false);
