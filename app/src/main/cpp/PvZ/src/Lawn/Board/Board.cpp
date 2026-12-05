@@ -7418,6 +7418,9 @@ void Board::FadeOutLevel() {
     const bool notifyMoreZombies = IsRemoteServer() && mApp->IsCoopMode() && mApp->mGameScene == SCENE_PLAYING && IsSurvivalStageWithRepick();
     if (mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
         int realLevel = mLevel;
+        if (realLevel >= 50 && realLevel <= 60) {
+            gLastWonAdventureLevel = realLevel;
+        }
         if (realLevel >= 50 && realLevel <= 59) {
             mLevel = 2;
             mApp->mPlayerInfo->mLevel = 2;
