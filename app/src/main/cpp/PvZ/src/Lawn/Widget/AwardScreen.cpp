@@ -40,6 +40,7 @@ void AwardScreen::MouseUp(int x, int y, int theClickCount) {
 
 #include "PvZ/Lawn/LawnApp.h"
 #include "PvZ/Lawn/System/PlayerInfo.h"
+#include "PvZ/SexyAppFramework/Graphics/Font.h"
 #include "PvZ/SexyAppFramework/Graphics/Graphics.h"
 #include "PvZ/TodLib/Common/TodStringFile.h"
 
@@ -66,14 +67,14 @@ void AwardScreen::Draw(Sexy::Graphics *g) {
     old_AwardScreen_Draw(this, g);
     if (lvl == 54) {
         Sexy::Rect textRect(230, 390, 340, 80);
-        TodDrawString(g, "你获得了额外图鉴！", 400, 355, Sexy::FONT_DWARVENTODCRAFT18, Sexy::Color(213, 159, 43), Sexy::DS_ALIGN_CENTER);
-        TodDrawStringWrapped(g, "你现在可以查看僵尸图鉴中的第二页了。", textRect, Sexy::FONT_BRIANNETOD16, Sexy::Color(40, 50, 90), Sexy::DS_ALIGN_CENTER, false);
+        TodDrawString(g, "你获得了额外图鉴！", 400, 355, Sexy::FONT_DWARVENTODCRAFT18, Sexy::Color(213, 159, 43), DrawStringJustification::DS_ALIGN_CENTER);
+        TodDrawStringWrapped(g, "你现在可以查看僵尸图鉴中的第二页了。", textRect, Sexy::FONT_BRIANNETOD16, Sexy::Color(40, 50, 90), DrawStringJustification::DS_ALIGN_CENTER, false);
     } else if (lvl == 49) {
         Sexy::Rect noteRect(240, 160, 320, 220);
-        TodDrawStringWrapped(g, TodStringTranslate("[NOTE_WORLD5_5_10]"), noteRect, Sexy::FONT_BRIANNETOD16, Sexy::Color(20, 20, 20), Sexy::DS_ALIGN_LEFT, false);
+        TodDrawStringWrapped(g, TodStringTranslate("[NOTE_WORLD5_5_10]"), noteRect, Sexy::FONT_BRIANNETOD16, Sexy::Color(20, 20, 20), DrawStringJustification::DS_ALIGN_LEFT, false);
     } else if (lvl >= 50 && lvl <= 58 && lvl != 54) {
-        TodDrawString(g, "钱袋（3颗钻石）", 400, 355, Sexy::FONT_DWARVENTODCRAFT18, Sexy::Color(213, 159, 43), Sexy::DS_ALIGN_CENTER);
-        TodDrawString(g, "获得 3000 金币！", 400, 405, Sexy::FONT_BRIANNETOD16, Sexy::Color(40, 50, 90), Sexy::DS_ALIGN_CENTER);
+        TodDrawString(g, "钱袋（3颗钻石）", 400, 355, Sexy::FONT_DWARVENTODCRAFT18, Sexy::Color(213, 159, 43), DrawStringJustification::DS_ALIGN_CENTER);
+        TodDrawString(g, "获得 3000 金币！", 400, 405, Sexy::FONT_BRIANNETOD16, Sexy::Color(40, 50, 90), DrawStringJustification::DS_ALIGN_CENTER);
     }
 }
 
