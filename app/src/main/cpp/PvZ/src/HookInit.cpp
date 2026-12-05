@@ -602,6 +602,9 @@ void InitHookFunction() {
 
     homura::HookFunc(AwardScreen_MouseDownAddr, &AwardScreen::MouseDown, &old_AwardScreen_MouseDown);
     homura::HookFunc(AwardScreen_MouseUpAddr, &AwardScreen::MouseUp, &old_AwardScreen_MouseUp);
+    homura::HookFunc(AwardScreen_DrawAddr, &AwardScreen::Draw, &old_AwardScreen_Draw);
+    homura::HookFunc(AwardScreen_IsPaperNoteAddr, &AwardScreen::IsPaperNote, &old_AwardScreen_IsPaperNote);
+    homura::HookFunc(AwardScreen_StartButtonPressedAddr, &AwardScreen::StartButtonPressedHook, &old_AwardScreen_StartButtonPressed);
 
 
     homura::HookFunc(VSSetupMenu_VSSetupMenuAddr, &VSSetupMenu::_constructor, &old_VSSetupMenu_Constructor);
@@ -659,6 +662,7 @@ void InitHookFunction() {
     homura::HookFunc(CutScene_PlaceLawnItemsAddr, &CutScene::PlaceLawnItems, &old_CutScene_PlaceLawnItems);
     homura::HookFunc(CutScene_PlaceStreetZombiesAddr, &CutScene::PlaceStreetZombies, nullptr);
     homura::HookFunc(CutScene_AddFlowerPotsAddr, &CutScene::AddFlowerPots, &old_CutScene_AddFlowerPots);
+    homura::HookFunc(CutScene_StartLevelIntroAddr, &CutScene::StartLevelIntroHook, &old_CutScene_StartLevelIntro);
     homura::HookFunc(CutScene_LoadUpsellChallengeScreenAddr, &CutScene::LoadUpsellChallengeScreen, nullptr);
     homura::HookFunc(CutScene_EndSeedChooserAddr, &CutScene::EndSeedChooser, nullptr);
     homura::HookFunc(CutScene_ClearUpsellBoardAddr, &CutScene::ClearUpsellBoard, nullptr);
