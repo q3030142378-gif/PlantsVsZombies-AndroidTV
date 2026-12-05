@@ -485,6 +485,9 @@ public:
     void CrazyDaveStopTalking() {
         reinterpret_cast<void (*)(LawnApp *)>(LawnApp_CrazyDaveStopTalkingAddr)(this);
     }
+    void CrazyDaveTalkIndex(int theMessageIndex) {
+        reinterpret_cast<void (*)(LawnApp *, int)>(LawnApp_CrazyDaveTalkIndexAddr)(this, theMessageIndex);
+    }
     void DoRetryAchievementsDialog() {
         reinterpret_cast<void (*)(LawnApp *)>(LawnApp_DoRetryAchievementsDialogAddr)(this);
     }
