@@ -18,6 +18,7 @@
  */
 
 #include "PvZ/Lawn/Board/Coin.h"
+#include "PvZ/Lawn/System/PlayerInfo.h"
 #include "PvZ/GlobalVariable.h"
 #include "PvZ/Lawn/Board/Board.h"
 #include "PvZ/Lawn/Board/Challenge.h"
@@ -71,6 +72,24 @@ void Coin::Collect(int thePlayerIndex) {
         return;
     }
 
+    if (mApp != nullptr && mApp->IsAdventureMode() && mBoard != nullptr && mApp->mPlayerInfo != nullptr && IsLevelAward()) {
+        int realLevel = mBoard->mLevel;
+        if (realLevel >= 50 && realLevel <= 59) {
+            mBoard->mLevel = 2;
+            mApp->mPlayerInfo->mLevel = 2;
+            old_Coin_Collect(this, thePlayerIndex);
+            mBoard->mLevel = realLevel;
+            mApp->mPlayerInfo->mLevel = realLevel;
+            return;
+        } else if (realLevel == 60) {
+            mBoard->mLevel = 50;
+            mApp->mPlayerInfo->mLevel = 50;
+            old_Coin_Collect(this, thePlayerIndex);
+            mBoard->mLevel = 60;
+            mApp->mPlayerInfo->mLevel = 60;
+            return;
+        }
+    }
     old_Coin_Collect(this, thePlayerIndex);
 
     if (aIsCoopSun && IsRemoteServer() && mIsBeingCollected) {
