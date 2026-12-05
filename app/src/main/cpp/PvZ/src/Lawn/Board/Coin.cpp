@@ -74,6 +74,9 @@ void Coin::Collect(int thePlayerIndex) {
 
     if (mApp != nullptr && mApp->IsAdventureMode() && mBoard != nullptr && mApp->mPlayerInfo != nullptr && IsLevelAward()) {
         int realLevel = mBoard->mLevel;
+        if (realLevel >= 50 && realLevel <= 60) {
+            gLastWonAdventureLevel = realLevel;
+        }
         if (realLevel >= 50 && realLevel <= 59) {
             mBoard->mLevel = 2;
             mApp->mPlayerInfo->mLevel = 2;
