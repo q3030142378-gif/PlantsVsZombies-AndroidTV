@@ -108,6 +108,7 @@ public:
     SeedType GetFinalSeedPacketType() {
         return reinterpret_cast<SeedType (*)(Coin *)>(Coin_GetFinalSeedPacketTypeAddr)(this);
     }
+    SeedType GetFinalSeedPacketTypeHook();
     const CoinVTable *GetVTable() {
         return (CoinVTable *)vTable;
     }
@@ -138,6 +139,7 @@ inline bool BanDropCoin;
 inline void (*old_Coin_CoinInitialize)(Coin *, int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion);
 
 inline void (*old_Coin_Collect)(Coin *coin, int thePlayerIndex);
+inline SeedType (*old_Coin_GetFinalSeedPacketType)(Coin *coin);
 
 inline void (*old_Coin_GamepadCursorOver)(Coin *coin, int a2);
 
