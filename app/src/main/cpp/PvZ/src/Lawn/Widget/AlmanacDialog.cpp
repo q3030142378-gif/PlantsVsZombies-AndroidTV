@@ -18,6 +18,7 @@
  */
 
 #include "PvZ/Lawn/Widget/AlmanacDialog.h"
+#include "PvZ/GlobalVariable.h"
 #include "PvZ/Lawn/Board/Board.h"
 #include "PvZ/Lawn/Board/Plant.h"
 #include "PvZ/Lawn/Board/SeedPacket.h"
@@ -806,7 +807,8 @@ void AlmanacDialog::DrawZombies(Graphics *g) {
     }
 
     g->DrawImage(Sexy::IMAGE_ALMANAC_ZOMBIECARD, 455, 78);
-    TodDrawString(g, *mNameString, 613, 112, Sexy::FONT_DWARVENTODCRAFT18, Color(213, 159, 43, 255), DrawStringJustification::DS_ALIGN_CENTER);
+    Sexy::Font *aZombieTitleFont = (IsPage2Zombie(mSelectedZombie) && addonFonts.JN_BOBO_HEI24 != nullptr) ? static_cast<Sexy::Font *>(addonFonts.JN_BOBO_HEI24) : Sexy::FONT_DWARVENTODCRAFT18;
+    TodDrawString(g, *mNameString, 613, 112, aZombieTitleFont, Color(213, 159, 43, 255), DrawStringJustification::DS_ALIGN_CENTER);
     for (TodStringListFormat &aFormat : gLawnStringFormats) {
         if (TestBit(aFormat.mFormatFlags, TodStringFormatFlag::TOD_FORMAT_HIDE_UNTIL_MAGNETSHROOM)) {
             if (mApp->HasSeedType(SeedType::SEED_MAGNETSHROOM, false)) {
@@ -824,7 +826,8 @@ void AlmanacDialog::DrawZombies(Graphics *g) {
     float scrollY = mScrollTextView->mValue * 0.01f * unk2[1];
     g->mTransY -= scrollY;
     *(float *)unk2 = -scrollY;
-    unk2[1] = TodDrawStringWrappedHelper(g, *mDescriptionString, mDescriptionRect, Sexy::FONT_BRIANNETOD16, Color(40, 50, 90), mJustification, true, true);
+    Sexy::Font *aZombieDescFont = (IsPage2Zombie(mSelectedZombie) && addonFonts.JN_BOBO_HEI20 != nullptr) ? static_cast<Sexy::Font *>(addonFonts.JN_BOBO_HEI20) : Sexy::FONT_BRIANNETOD16;
+    unk2[1] = TodDrawStringWrappedHelper(g, *mDescriptionString, mDescriptionRect, aZombieDescFont, Color(40, 50, 90), mJustification, true, true);
     g->PopState();
 }
 
