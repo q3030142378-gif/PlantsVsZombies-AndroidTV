@@ -488,6 +488,7 @@ public:
     void CrazyDaveTalkIndex(int theMessageIndex) {
         reinterpret_cast<void (*)(LawnApp *, int)>(LawnApp_CrazyDaveTalkIndexAddr)(this, theMessageIndex);
     }
+    SeedType GetAwardSeedForLevel(int theLevel);
     void DoRetryAchievementsDialog() {
         reinterpret_cast<void (*)(LawnApp *)>(LawnApp_DoRetryAchievementsDialogAddr)(this);
     }
@@ -732,6 +733,8 @@ inline void (*old_LawnApp_ClearSecondPlayer)(LawnApp *lawnApp);
 inline void (*old_LawnApp_DoBackToMain)(LawnApp *lawnApp);
 
 inline void (*old_LawnApp_ShowAwardScreen)(LawnApp *lawnApp, AwardType a2);
+inline SeedType (*old_LawnApp_GetAwardSeedForLevel)(LawnApp *lawnApp, int theLevel);
+inline int gAwardSeedLevelOverride = -1;
 
 inline void (*old_LawnApp_KillAwardScreen)(LawnApp *lawnApp);
 
