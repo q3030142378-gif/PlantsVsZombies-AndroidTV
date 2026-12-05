@@ -635,12 +635,17 @@ bool Board::ChooseSeedsOnCurrentLevel() {
 void Board::InitLevel() {
     if (mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
         if (mLevel == 50) {
-            mLevel = 48;
-            mApp->mPlayerInfo->mLevel = 48;
+            mLevel = 10;
+            mApp->mPlayerInfo->mLevel = 10;
             old_Board_InitLevel(this);
             mLevel = 50;
             mApp->mPlayerInfo->mLevel = 50;
             mBackground = BackgroundType::BACKGROUND_5_ROOF;
+            for (int row = 0; row < 5; ++row) {
+                mPlantRow[row] = PlantRowType::PLANTROW_NORMAL;
+            }
+            mPlantRow[5] = PlantRowType::PLANTROW_DIRT;
+            SetGrids();
             return;
         } else if (mLevel == 60) {
             mLevel = 50;
@@ -7126,8 +7131,8 @@ void Board::MapLoadedNetplayIds() {
 void Board::StartLevel() {
     if (mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
         if (mLevel == 50) {
-            mLevel = 48;
-            mApp->mPlayerInfo->mLevel = 48;
+            mLevel = 10;
+            mApp->mPlayerInfo->mLevel = 10;
             old_Board_StartLevel(this);
             mLevel = 50;
             mApp->mPlayerInfo->mLevel = 50;
