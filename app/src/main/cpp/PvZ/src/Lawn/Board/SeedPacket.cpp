@@ -18,6 +18,54 @@
  */
 
 #include "PvZ/Lawn/Board/SeedPacket.h"
+#include "PvZ/SexyAppFramework/Graphics/MemoryImage.h"
+
+static void CleanPurpleSeedPacketBorderOnce() {
+    static bool sDone = false;
+    if (sDone || Sexy::IMAGE_SEEDS == nullptr) {
+        return;
+    }
+    auto *img = reinterpret_cast<Sexy::MemoryImage *>(Sexy::IMAGE_SEEDS);
+    unsigned int *bits = img->GetVTable()->GetBits(img);
+    if (bits == nullptr) {
+        return;
+    }
+    int fullW = img->mWidth;
+    int celW = img->GetCelWidth();
+    int celH = img->GetCelHeight();
+    if (fullW < celW * 2 || celW <= 12 || celH <= 12) {
+        return;
+    }
+    sDone = true;
+    const float rCorner = 4.5f;
+    for (int ly = 0; ly < celH; ++ly) {
+        for (int lx = 0; lx < celW; ++lx) {
+            bool inOuterRing = (lx <= 2 || lx >= celW - 3 || ly <= 2 || ly >= celH - 3);
+            float cx = (lx < rCorner) ? (rCorner - (lx + 0.5f)) : ((lx >= celW - rCorner) ? ((lx + 0.5f) - (celW - rCorner)) : 0.0f);
+            float cy = (ly < rCorner) ? (rCorner - (ly + 0.5f)) : ((ly >= celH - rCorner) ? ((ly + 0.5f) - (celH - rCorner)) : 0.0f);
+            bool outsideCorner = (cx > 0.0f && cy > 0.0f && (cx * cx + cy * cy) > (rCorner * rCorner));
+            unsigned int &px = bits[ly * fullW + (celW + lx)];
+            unsigned int a = (px >> 24) & 0xFF;
+            if (a == 0) {
+                continue;
+            }
+            if (outsideCorner) {
+                px = 0;
+                continue;
+            }
+            if (inOuterRing) {
+                unsigned int c0 = (px >> 16) & 0xFF;
+                unsigned int c1 = (px >> 8) & 0xFF;
+                unsigned int c2 = px & 0xFF;
+                unsigned int lum = (c0 + c1 + c2) / 3;
+                if (lum < 140 || a < 180) {
+                    px = 0;
+                }
+            }
+        }
+    }
+    img->GetVTable()->BitsChanged(img);
+}
 #include "Homura/Logger.h"
 #include "PvZ/GlobalVariable.h"
 #include "PvZ/Lawn/Board/Board.h"
@@ -352,16 +400,10 @@ void DrawSeedPacket(Sexy::Graphics *g,
             // 紫卡背景BUG就是在这里修复的
             if (celToDraw == 2) {
                 TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDPACKET_LARGER, x, y, 0, 0, g->mScaleX * 0.5f, g->mScaleY * 0.5f);
-            } else if (celToDraw == 1) {
-                int w = int(Sexy::IMAGE_SEEDS->GetCelWidth() * g->mScaleX);
-                int h = int(Sexy::IMAGE_SEEDS->GetCelHeight() * g->mScaleY);
-                int insetX = std::max(1, int(1.0f * g->mScaleX + 0.5f));
-                int insetY = std::max(1, int(1.0f * g->mScaleY + 0.5f));
-                g->PushState();
-                g->ClipRect(int(x) + insetX, int(y) + insetY, w - insetX * 2, h - insetY * 2);
-                TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDS, x, y, celToDraw, 0, g->mScaleX, g->mScaleY);
-                g->PopState();
             } else {
+                if (celToDraw == 1) {
+                    CleanPurpleSeedPacketBorderOnce();
+                }
                 TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDS, x, y, celToDraw, 0, g->mScaleX, g->mScaleY);
             }
         } else if (theIsZombieSeed && !isShuffleCard) {
@@ -371,6 +413,9 @@ void DrawSeedPacket(Sexy::Graphics *g,
                 TodDrawImageScaledF(g, addonImages.seedpacket_Zombie_Upgrade, x, y + heightOffset, g->mScaleX, g->mScaleY);
             }
         } else {
+            if (celToDraw == 1) {
+                CleanPurpleSeedPacketBorderOnce();
+            }
             TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDS, x, y, celToDraw, 0, g->mScaleX, g->mScaleY);
         }
     }
