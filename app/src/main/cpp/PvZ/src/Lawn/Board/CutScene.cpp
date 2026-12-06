@@ -92,9 +92,7 @@ void CutScene::UpdatePlantsWon() {}
 
 
 void CutScene::AddFlowerPots() {
-    if (mApp->IsAdventureMode() && mBoard->mLevel == 55) {
-        return; // 6-5 重装兵器不放花盆
-    }
+
     old_CutScene_AddFlowerPots(this);
 }
 

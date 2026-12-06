@@ -108,7 +108,7 @@ void Challenge::_destructor() {
 
     old_Challenge_Delete(this);
 
-    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mBoard->mLevel == 55)) && heavyWeaponAccel) {
+    if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && heavyWeaponAccel) {
         Native::BridgeApp *bridgeApp = Native::BridgeApp::getSingleton();
         JNIEnv *env = bridgeApp->getJNIEnv();
         jobject activity = bridgeApp->mNativeApp->getActivity();
@@ -359,7 +359,7 @@ void Challenge::Update() {
     if (aGameMode == GAMEMODE_CHALLENGE_LAST_STAND) {
         LastStandUpdate();
     }
-    if (aGameMode == GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mBoard->mLevel == 55)) {
+    if (aGameMode == GAMEMODE_CHALLENGE_HEAVY_WEAPON) {
         HeavyWeaponUpdate();
     }
 
@@ -649,12 +649,6 @@ PlantingReason Challenge::CanPlantAt(int theGridX, int theGridY, SeedType theSee
 }
 
 void Challenge::InitLevel() {
-    if (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55) {
-        mApp->mGameMode = GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON;
-        old_Challenge_InitLevel(this);
-        mApp->mGameMode = GameMode::GAMEMODE_ADVENTURE;
-        return;
-    }
     old_Challenge_InitLevel(this);
 
     if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_BUTTERED_POPCORN) {
@@ -684,15 +678,9 @@ void Challenge::InitLevel() {
 }
 
 void Challenge::StartLevel() {
-    if (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55) {
-        mApp->mGameMode = GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON;
-        old_Challenge_StartLevel(this);
-        mApp->mGameMode = GameMode::GAMEMODE_ADVENTURE;
-    } else {
-        old_Challenge_StartLevel(this);
-    }
+    old_Challenge_StartLevel(this);
 
-    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mBoard->mLevel == 55)) && heavyWeaponAccel) {
+    if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && heavyWeaponAccel) {
         Native::BridgeApp *bridgeApp = Native::BridgeApp::getSingleton();
         JNIEnv *env = bridgeApp->getJNIEnv();
         jobject activity = bridgeApp->mNativeApp->getActivity();
@@ -988,6 +976,29 @@ void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
                         SeedType::SEED_MELONPULT,
                     };
                     SeedType aSeed = kWorld5Seeds[Rand(static_cast<int>(std::size(kWorld5Seeds)))];
+                    aSeedBank->AddSeed(aSeed, false);
+                }
+            }
+        }
+        return;
+    }
+    if (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55) {
+        SeedBank *aSeedBank = mBoard->mSeedBank[thePlayerIndex];
+        if (aSeedBank != nullptr && !mBoard->HasLevelAwardDropped()) {
+            aSeedBank->UpdateConveyorBelt();
+            int &aCounter = (thePlayerIndex == 0) ? mConveyorBeltCounter1 : mConveyorBeltCounter2;
+            aCounter--;
+            if (aCounter <= 0) {
+                aCounter = 350;
+                if (aSeedBank->GetNumSeedsOnConveyorBelt() < 9) {
+                    static constexpr SeedType kWorld65Seeds[] = {
+                        SeedType::SEED_FLOWERPOT, SeedType::SEED_FLOWERPOT, SeedType::SEED_FLOWERPOT,
+                        SeedType::SEED_JALAPENO, SeedType::SEED_JALAPENO, SeedType::SEED_JALAPENO, SeedType::SEED_JALAPENO,
+                        SeedType::SEED_MELONPULT, SeedType::SEED_MELONPULT,
+                        SeedType::SEED_ICESHROOM, SeedType::SEED_ICESHROOM,
+                        SeedType::SEED_TALLNUT, SeedType::SEED_TALLNUT,
+                    };
+                    SeedType aSeed = kWorld65Seeds[Rand(static_cast<int>(std::size(kWorld65Seeds)))];
                     aSeedBank->AddSeed(aSeed, false);
                 }
             }

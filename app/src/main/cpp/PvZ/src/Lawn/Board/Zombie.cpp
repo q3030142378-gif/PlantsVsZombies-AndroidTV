@@ -505,6 +505,18 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
     mShieldMaxHealth = mShieldHealth;
     mFlyingMaxHealth = mFlyingHealth;
 
+    if (mApp != nullptr && mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55 && mZombieType != ZombieType::ZOMBIE_BOSS) {
+        mScaleZombie = 2.0f;
+        mBodyHealth *= 2;
+        mBodyMaxHealth *= 2;
+        mHelmHealth *= 2;
+        mHelmMaxHealth *= 2;
+        mShieldHealth *= 2;
+        mShieldMaxHealth *= 2;
+        mFlyingHealth *= 2;
+        mFlyingMaxHealth *= 2;
+    }
+
     if (zombieSetScale != 0 && mZombieType != ZombieType::ZOMBIE_BOSS && !IsOnlineServerModeActive() && !gIsReplayMode) {
         mScaleZombie = 0.2f * zombieSetScale;
         UpdateAnimSpeed();

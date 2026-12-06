@@ -619,7 +619,7 @@ void Board::ProcessDeleteQueue() {
 }
 
 bool Board::HasConveyorBeltSeedBankHook(int thePlayerIndex) {
-    if (mApp->IsAdventureMode() && ((mLevel == 50 && !gForceLevel60) || gForceLevel50 || mLevel == 60 || gForceLevel60)) {
+    if (mApp->IsAdventureMode() && ((mLevel == 50 && !gForceLevel60) || gForceLevel50 || mLevel == 55 || mLevel == 60 || gForceLevel60)) {
         return true;
     }
     return old_Board_HasConveyorBeltSeedBank(this, thePlayerIndex);
@@ -660,9 +660,11 @@ void Board::InitLevel() {
             mBackground = BackgroundType::BACKGROUND_6_BOSS;
             return;
         } else if (mLevel == 55) {
-            mApp->mGameMode = GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON;
+            mLevel = 45;
+            mApp->mPlayerInfo->mLevel = 45;
             old_Board_InitLevel(this);
-            mApp->mGameMode = GameMode::GAMEMODE_ADVENTURE;
+            mLevel = 55;
+            mApp->mPlayerInfo->mLevel = 55;
             mBackground = BackgroundType::BACKGROUND_6_BOSS;
             for (int row = 0; row < 5; ++row) {
                 mPlantRow[row] = PlantRowType::PLANTROW_NORMAL;
@@ -1703,7 +1705,7 @@ void Board::UpdateSunSpawning() {
     mNumSunsFallen++;
     mSunCountDown = std::min(SUN_COUNTDOWN_MAX, SUN_COUNTDOWN + mNumSunsFallen * 10) + Rand(SUN_COUNTDOWN_RANGE);
     CoinType aSunType = mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_SUNNY_DAY ? CoinType::COIN_LARGESUN : CoinType::COIN_SUN;
-    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) {
+    if (mApp->mGameMode == GAMEMODE_CHALLENGE_HEAVY_WEAPON) {
         mSunCountDown = 2 * mSunCountDown / 3;
     }
     if (mApp->IsCoopMode() && (Sexy::Rand(2) == 0)) { // 结盟模式 50% 概率掉落双倍阳光
@@ -1876,7 +1878,7 @@ void Board::DrawCoverLayer(Sexy::Graphics *g, int theRow) {
         // 绘制栏杆和电线杆
         switch (mBackground) {
             case BackgroundType::BACKGROUND_1_DAY: // 前院白天
-                if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) {
+                if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON) {
                     // 在重型武器关卡中不绘制栏杆。
                     return;
                 }
@@ -4406,7 +4408,7 @@ int Board::GetNumWavesPerFlag() const {
     }
 
     // 额外添加一段判断逻辑，判断关卡代码20且波数少于10的情况
-    if ((mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) && mNumWaves < 10) {
+    if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && mNumWaves < 10) {
         return mNumWaves;
     }
 
@@ -4700,7 +4702,7 @@ void Board::DrawShovelButton(Sexy::Graphics *g, LawnApp *theApp) {
 void Board::DrawShovel(Sexy::Graphics *g) {
     // 实现拿着铲子、黄油的时候不在栏内绘制铲子、黄油，同时为对战模式添加铲子按钮
     GameMode mGameMode = mApp->mGameMode;
-    if ((mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)))
+    if (mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON)
         return;
 
     if (mGameMode == GameMode::GAMEMODE_TREE_OF_WISDOM || mGameMode == GameMode::GAMEMODE_CHALLENGE_ZEN_GARDEN) { // 如果是花园或智慧树
@@ -4969,7 +4971,7 @@ void Board::PickZombieWaves() {
         static constexpr ZombieType w52[] = {ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_NORMAL};
         static constexpr ZombieType w53[] = {ZombieType::ZOMBIE_GIGA_POLEVAULTER, ZombieType::ZOMBIE_POLEVAULTER, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_LADDER, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_NORMAL};
         static constexpr ZombieType w54[] = {ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_GIGA_POLEVAULTER, ZombieType::ZOMBIE_ZAMBONI, ZombieType::ZOMBIE_NORMAL};
-        static constexpr ZombieType w55[] = {ZombieType::ZOMBIE_ZAMBONI, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_POLEVAULTER, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_NORMAL};
+        static constexpr ZombieType w55[] = {ZombieType::ZOMBIE_NORMAL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_GIGA_POLEVAULTER, ZombieType::ZOMBIE_POLEVAULTER};
         static constexpr ZombieType w56[] = {ZombieType::ZOMBIE_EXPLORER, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_GIGA_POLEVAULTER, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_NORMAL};
         static constexpr ZombieType w57[] = {ZombieType::ZOMBIE_ZOMBLOB, ZombieType::ZOMBIE_EXPLORER, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_FOOTBALL, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_PAIL, ZombieType::ZOMBIE_NORMAL};
         static constexpr ZombieType w58[] = {ZombieType::ZOMBIE_DOGWALKER, ZombieType::ZOMBIE_GARGANTUAR, ZombieType::ZOMBIE_SUNDAY_EDITION, ZombieType::ZOMBIE_GIGA_FOOTBALL, ZombieType::ZOMBIE_SUPER_FAN_IMP, ZombieType::ZOMBIE_EXPLORER, ZombieType::ZOMBIE_TRAFFIC_CONE, ZombieType::ZOMBIE_NORMAL};
@@ -4981,7 +4983,7 @@ void Board::PickZombieWaves() {
             case 52: waveCount = 30; listPtr = w52; listLen = std::size(w52); break;
             case 53: waveCount = 30; listPtr = w53; listLen = std::size(w53); break;
             case 54: waveCount = 40; listPtr = w54; listLen = std::size(w54); break;
-            case 55: waveCount = 20; listPtr = w55; listLen = std::size(w55); break;
+            case 55: waveCount = 40; listPtr = w55; listLen = std::size(w55); break;
             case 56: waveCount = 40; listPtr = w56; listLen = std::size(w56); break;
             case 57: waveCount = 40; listPtr = w57; listLen = std::size(w57); break;
             case 58: waveCount = 40; listPtr = w58; listLen = std::size(w58); break;
@@ -5001,7 +5003,7 @@ void Board::PickZombieWaves() {
                 mZombiesInWave[i][0] = ZombieType::ZOMBIE_INVALID;
                 bool isFlagWave = IsFlagWave(i);
                 int &aZombiePoints = zombiePicker.mZombiePoints;
-                aZombiePoints = (effLevel == 50 || effLevel == 55) ? (i * 4 / 5 + 2) : (i * 2 / 5 + 1);
+                aZombiePoints = (effLevel == 55) ? ((i * 2 / 5 + 1) * 4) : ((effLevel == 50) ? (i * 4 / 5 + 2) : (i * 2 / 5 + 1));
                 if (isFlagWave) {
                     int num2 = std::min(zombiePicker.mZombiePoints, 8);
                     zombiePicker.mZombiePoints = (int)(zombiePicker.mZombiePoints * 2.5f);
@@ -5260,7 +5262,7 @@ void Board::MouseDownWithPlant(int x, int y, int theClickCount, int thePlayerInd
         return;
     }
 
-    if (mApp->mGameMode == GAMEMODE_CHALLENGE_ZOMBIQUARIUM || (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) {
+    if (mApp->mGameMode == GAMEMODE_CHALLENGE_ZOMBIQUARIUM || mApp->mGameMode == GAMEMODE_CHALLENGE_HEAVY_WEAPON) {
         return;
     }
 
@@ -5802,7 +5804,7 @@ void Board::__MouseDown(int x, int y, int theClickCount) {
             if (isCobCannonSelected) { // 如果拿着加农炮，将其放下
                 mGamepadControls[0]->OnKeyDown(KeyCode::KEYCODE_ESCAPE, 1096);
             }
-            if ((aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST
+            if (aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST
                 || aGameMode == GameMode::GAMEMODE_CHALLENGE_ZOMBIQUARIUM) {
                 if (aSeedPacket->CanPickUp()) {
                     gSendKeyWhenTouchUp = true;
@@ -5844,7 +5846,7 @@ void Board::__MouseDown(int x, int y, int theClickCount) {
             if (isCobCannonSelected_2P) {      // 如果拿着加农炮，将其放下
                 mGamepadControls[1]->OnKeyDown(KeyCode::KEYCODE_ESCAPE, 1096);
             }
-            if ((aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST
+            if (aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST
                 || aGameMode == GameMode::GAMEMODE_CHALLENGE_ZOMBIQUARIUM) {
                 if (aSeedPacket->CanPickUp()) {
                     gSendKeyWhenTouchUp = true;
@@ -5997,7 +5999,7 @@ void Board::__MouseDown(int x, int y, int theClickCount) {
         }
     }
 
-    if ((aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) { // 移动重型武器
+    if (aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON) { // 移动重型武器
         gTouchState = TouchState::TOUCHSTATE_HEAVY_WEAPON;
         gTouchHeavyWeaponX = mChallenge->mHeavyWeaponX;
         return;
@@ -6286,7 +6288,7 @@ void Board::__MouseDrag(int x, int y) {
     }
 
 
-    if ((mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) && gTouchState == TouchState::TOUCHSTATE_HEAVY_WEAPON) {
+    if (mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && gTouchState == TouchState::TOUCHSTATE_HEAVY_WEAPON) {
         mChallenge->mHeavyWeaponX = gTouchHeavyWeaponX + x - gTouchDownX; // 移动重型武器X坐标
         return;
     }
@@ -6389,7 +6391,7 @@ void Board::__MouseUp(int x, int y, int theClickCount) {
                            || aGameMode == GameMode::GAMEMODE_MP_VS) {
                     mGamepadControls[0]->OnButtonDown(Sexy::GamepadButton::GAMEPAD_BUTTON_A, mGamepadControls[0]->mPlayerIndex, 0);
                 } else {
-                    if ((aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) { // 重型武器关卡需要设置为状态6才能种植猫尾草
+                    if (aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON) { // 重型武器关卡需要设置为状态6才能种植猫尾草
                         mGamepadControls[0]->mGamepadState = BaseGamepadControls::MOVEMENT_STATE_SELECT_SEED;
                     }
                     mGamepadControls[0]->OnKeyDown(KeyCode::KEYCODE_RETURN, 1096);
@@ -6527,7 +6529,7 @@ void Board::MouseDownSecond(int x, int y, int theClickCount) {
             if (isCobCannonSelected) { // 如果拿着加农炮，将其放下
                 mGamepadControls[0]->OnKeyDown(KeyCode::KEYCODE_ESCAPE, 1096);
             }
-            if ((aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST
+            if (aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST
                 || aGameMode == GameMode::GAMEMODE_CHALLENGE_ZOMBIQUARIUM) {
                 if (aSeedPacket->CanPickUp()) {
                     gSendKeyWhenTouchUpSecond = true;
@@ -6570,7 +6572,7 @@ void Board::MouseDownSecond(int x, int y, int theClickCount) {
             if (isCobCannonSelected_2P) {      // 如果拿着加农炮，将其放下
                 mGamepadControls[1]->OnKeyDown(KeyCode::KEYCODE_ESCAPE, 1096);
             }
-            if ((aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST
+            if (aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED || aGameMode == GameMode::GAMEMODE_CHALLENGE_BEGHOULED_TWIST
                 || aGameMode == GameMode::GAMEMODE_CHALLENGE_ZOMBIQUARIUM) {
                 if (aSeedPacket->CanPickUp()) {
                     gSendKeyWhenTouchUpSecond = true;
@@ -6748,7 +6750,7 @@ void Board::MouseDownSecond(int x, int y, int theClickCount) {
         }
     }
 
-    if ((aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) { // 移动重型武器
+    if (aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON) { // 移动重型武器
         gTouchStateSecond = TouchState::TOUCHSTATE_HEAVY_WEAPON;
         gTouchHeavyWeaponX = mChallenge->mHeavyWeaponX;
         return;
@@ -6997,7 +6999,7 @@ void Board::MouseDragSecond(int x, int y) {
     }
 
 
-    if ((aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55)) && gTouchStateSecond == TouchState::TOUCHSTATE_HEAVY_WEAPON) {
+    if (aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && gTouchStateSecond == TouchState::TOUCHSTATE_HEAVY_WEAPON) {
         mChallenge->mHeavyWeaponX = gTouchHeavyWeaponX + x - gTouchDownXSecond; // 移动重型武器X坐标
         return;
     }
@@ -7065,7 +7067,7 @@ void Board::MouseUpSecond(int x, int y, int theClickCount) {
                            || aGameMode == GameMode::GAMEMODE_MP_VS) {
                     mGamepadControls[0]->OnButtonDown(Sexy::GamepadButton::GAMEPAD_BUTTON_A, mGamepadControls[0]->mPlayerIndex, 0);
                 } else {
-                    if ((aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (mApp->IsAdventureMode() && mLevel == 55))) { // 重型武器关卡需要设置为状态6才能种植猫尾草
+                    if (aGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON) { // 重型武器关卡需要设置为状态6才能种植猫尾草
                         mGamepadControls[0]->mGamepadState = BaseGamepadControls::MOVEMENT_STATE_SELECT_SEED;
                     }
                     mGamepadControls[0]->OnKeyDown(KeyCode::KEYCODE_RETURN, 1096);
@@ -7190,9 +7192,11 @@ void Board::StartLevel() {
             }
             return;
         } else if (mLevel == 55) {
-            mApp->mGameMode = GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON;
+            mLevel = 45;
+            mApp->mPlayerInfo->mLevel = 45;
             old_Board_StartLevel(this);
-            mApp->mGameMode = GameMode::GAMEMODE_ADVENTURE;
+            mLevel = 55;
+            mApp->mPlayerInfo->mLevel = 55;
             return;
         }
     }
