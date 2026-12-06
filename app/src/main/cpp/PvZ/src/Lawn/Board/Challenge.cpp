@@ -965,7 +965,7 @@ void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
             aCounter--;
             if (aCounter <= 0) {
                 aCounter = 350;
-                if (aSeedBank->GetNumSeedsOnConveyorBelt() < 9) {
+                if (aSeedBank->GetNumSeedsOnConveyorBelt() < 10) {
                     static constexpr SeedType kWorld5Seeds[] = {
                         SeedType::SEED_FLOWERPOT, SeedType::SEED_FLOWERPOT, SeedType::SEED_FLOWERPOT,
                         SeedType::SEED_CABBAGEPULT, SeedType::SEED_CABBAGEPULT,
@@ -974,7 +974,22 @@ void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
                         SeedType::SEED_MELONPULT, SeedType::SEED_MELONPULT,
                         SeedType::SEED_JALAPENO, SeedType::SEED_JALAPENO,
                     };
-                    SeedType aSeed = kWorld5Seeds[Rand(static_cast<int>(std::size(kWorld5Seeds)))];
+                    SeedType filtered5[std::size(kWorld5Seeds)];
+                    int filtered5Count = 0;
+                    for (SeedType cand : kWorld5Seeds) {
+                        int cnt = 0;
+                        for (int i = 0; i < 10; ++i) {
+                            if (aSeedBank->mSeedPackets[i].mActive && aSeedBank->mSeedPackets[i].mPacketType == cand) {
+                                cnt++;
+                            }
+                        }
+                        if (cnt < 4) {
+                            filtered5[filtered5Count++] = cand;
+                        }
+                    }
+                    SeedType aSeed = (filtered5Count > 0)
+                        ? filtered5[Rand(filtered5Count)]
+                        : kWorld5Seeds[Rand(static_cast<int>(std::size(kWorld5Seeds)))];
                     aSeedBank->AddSeed(aSeed, false);
                 }
             }
@@ -989,7 +1004,7 @@ void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
             aCounter--;
             if (aCounter <= 0) {
                 aCounter = 350;
-                if (aSeedBank->GetNumSeedsOnConveyorBelt() < 9) {
+                if (aSeedBank->GetNumSeedsOnConveyorBelt() < 10) {
                     bool hasPot = false;
                     for (int i = 0; i < 10; ++i) {
                         if (aSeedBank->mSeedPackets[i].mActive && aSeedBank->mSeedPackets[i].mPacketType == SeedType::SEED_FLOWERPOT) {
@@ -1012,9 +1027,25 @@ void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
                         SeedType::SEED_ICESHROOM, SeedType::SEED_ICESHROOM,
                         SeedType::SEED_TALLNUT, SeedType::SEED_TALLNUT,
                     };
-                    SeedType aSeed = hasPot
-                        ? kWorld65SeedsWithPot[Rand(static_cast<int>(std::size(kWorld65SeedsWithPot)))]
-                        : kWorld65SeedsNoPot[Rand(static_cast<int>(std::size(kWorld65SeedsNoPot)))];
+                    const SeedType *poolPtr = hasPot ? kWorld65SeedsWithPot : kWorld65SeedsNoPot;
+                    int poolLen = hasPot ? int(std::size(kWorld65SeedsWithPot)) : int(std::size(kWorld65SeedsNoPot));
+                    SeedType filtered65[16];
+                    int filtered65Count = 0;
+                    for (int k = 0; k < poolLen; ++k) {
+                        SeedType cand = poolPtr[k];
+                        int cnt = 0;
+                        for (int i = 0; i < 10; ++i) {
+                            if (aSeedBank->mSeedPackets[i].mActive && aSeedBank->mSeedPackets[i].mPacketType == cand) {
+                                cnt++;
+                            }
+                        }
+                        if (cnt < 4) {
+                            filtered65[filtered65Count++] = cand;
+                        }
+                    }
+                    SeedType aSeed = (filtered65Count > 0)
+                        ? filtered65[Rand(filtered65Count)]
+                        : poolPtr[Rand(poolLen)];
                     aSeedBank->AddSeed(aSeed, false);
                 }
             }
