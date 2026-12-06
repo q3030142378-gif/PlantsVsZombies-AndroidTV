@@ -1966,9 +1966,6 @@ void LawnApp::PreNewGame(GameMode theGameMode, bool theLookForSavedGame) {
             mBoard->mLevel = 50;
         }
         gForceLevel50 = false;
-        if (mMusic != nullptr) {
-            mMusic->GetVTable()->StartGameMusic(mMusic, true);
-        }
         return;
     }
     if (theGameMode == GameMode::GAMEMODE_ADVENTURE && mPlayerInfo != nullptr && mPlayerInfo->mLevel == 60) {
@@ -1980,9 +1977,6 @@ void LawnApp::PreNewGame(GameMode theGameMode, bool theLookForSavedGame) {
             mBoard->mLevel = 60;
         }
         gForceLevel60 = false;
-        if (mMusic != nullptr) {
-            mMusic->GetVTable()->StartGameMusic(mMusic, true);
-        }
         return;
     }
     old_LawnApp_PreNewGame(this, theGameMode, theLookForSavedGame);
