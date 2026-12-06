@@ -3124,7 +3124,7 @@ int Plant::GetCost(SeedType theSeedType, SeedType theImitaterType) {
             return 200;
         }
     }
-    if ((gLawnApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON || (gLawnApp->IsAdventureMode() && gLawnApp->mBoard != nullptr && gLawnApp->mBoard->mLevel == 55))) {
+    if (gLawnApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON) {
         if (theSeedType == SeedType::SEED_REPEATER) {
             return 200;
         } else if (theSeedType == SeedType::SEED_THREEPEATER) {
