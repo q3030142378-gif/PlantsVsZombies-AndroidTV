@@ -45,6 +45,10 @@ void Music::StartGameMusic(bool theStart) {
                 PlayMusic(MusicTune::MUSIC_TUNE_ROOF_GRAZETHEROOF, -1, -1);
                 return;
             }
+            if (mApp->IsAdventureMode() && mApp->mBoard->mLevel == 55) {
+                PlayMusic(MusicTune::MUSIC_TUNE_MINIGAME_LOONBOON, -1, -1);
+                return;
+            }
             if (mApp->mBoard->mBackground == BackgroundType::BACKGROUND_6_BOSS) {
                 PlayMusic(MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS, -1, -1);
                 return;
@@ -460,6 +464,12 @@ void Music2::StartGameMusic(bool theStart) {
                 MusicTune tune = (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO)
                     ? MusicTune::MUSIC_TUNE_CHOOSE_YOUR_SEEDS
                     : MusicTune::MUSIC_TUNE_ROOF_GRAZETHEROOF;
+                GetVTable()->MakeSureMusicIsPlaying(this, tune);
+                return;
+            } else if (lvl == 55) {
+                MusicTune tune = (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO)
+                    ? MusicTune::MUSIC_TUNE_TITLE_CRAZY_DAVE_MAIN_THEME
+                    : MusicTune::MUSIC_TUNE_MINIGAME_LOONBOON;
                 GetVTable()->MakeSureMusicIsPlaying(this, tune);
                 return;
             } else if (lvl >= 51 && lvl <= 59) {
