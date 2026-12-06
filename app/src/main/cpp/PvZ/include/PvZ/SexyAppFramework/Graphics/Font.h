@@ -143,6 +143,14 @@ public:
         return (ImageFontVTable *)vTable;
     }
 
+    int StringWidthHook(const pvzstl::string &text);
+    int StringWidthUnicodeHook(const pvzstl::wstring &text);
+    int CharWidthHook(int character);
+    int CharWidthKernHook(int character, int previousCharacter);
+    void DrawStringHook(Graphics *graphics, int x, int y, const pvzstl::string &text, const Color &color, const TRect<int> &clipRect);
+    void DrawStringUnicodeHook(Graphics *graphics, int x, int y, const pvzstl::wstring &text, const Color &color, const TRect<int> &clipRect);
+    void DrawStringExHook(Graphics *graphics, int x, int y, const pvzstl::string &text, const Color &color, const TRect<int> *clipRect, int *drawnRects, int *width);
+
     ImageFont() = delete;
     ~ImageFont() = delete;
 };
@@ -165,6 +173,21 @@ public:
     SysFont() = delete;
     ~SysFont() = delete;
 };
+
+inline int (*old_Sexy_ImageFont_StringWidth)(ImageFont *self, const pvzstl::string &text);
+inline int (*old_Sexy_ImageFont_StringWidthUnicode)(ImageFont *self, const pvzstl::wstring &text);
+inline int (*old_Sexy_ImageFont_CharWidth)(ImageFont *self, int character);
+inline int (*old_Sexy_ImageFont_CharWidthKern)(ImageFont *self, int character, int previousCharacter);
+inline void (*old_Sexy_ImageFont_DrawString)(ImageFont *self, Graphics *graphics, int x, int y, const pvzstl::string &text, const Color &color, const TRect<int> &clipRect);
+inline void (*old_Sexy_ImageFont_DrawStringUnicode)(ImageFont *self, Graphics *graphics, int x, int y, const pvzstl::wstring &text, const Color &color, const TRect<int> &clipRect);
+inline void (*old_Sexy_ImageFont_DrawStringEx)(ImageFont *self, Graphics *graphics, int x, int y, const pvzstl::string &text, const Color &color, const TRect<int> *clipRect, int *drawnRects, int *width);
+
+inline FreeTypeFont *gLuoliFont12 = nullptr;
+inline FreeTypeFont *gLuoliFont16 = nullptr;
+inline FreeTypeFont *gLuoliFont18 = nullptr;
+inline FreeTypeFont *gLuoliFont20 = nullptr;
+inline FreeTypeFont *gLuoliFont24 = nullptr;
+inline FreeTypeFont *gLuoliFont28 = nullptr;
 
 } // namespace Sexy
 
