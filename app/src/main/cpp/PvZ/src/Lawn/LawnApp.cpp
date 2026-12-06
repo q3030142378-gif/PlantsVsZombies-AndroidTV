@@ -2405,8 +2405,8 @@ void LawnApp::CheckForGameEndHook() {
 
 void LawnApp::DrawCrazyDaveHook(Sexy::Graphics *g) {
     old_LawnApp_DrawCrazyDave(this, g);
-    if (mCrazyDaveMessageIndex == 6502 && mCrazyDaveState != CrazyDaveState::CRAZY_DAVE_OFF) {
-        Reanimation *daveReanim = ReanimationTryToGet(mCrazyDaveReanimID);
+    if (mCrazyDaveMessageIndex == 6503 && mCrazyDaveState != CrazyDaveState::CRAZY_DAVE_OFF) {
+        Reanimation *daveReanim = ReanimationTryToGet(static_cast<ReanimationID>(mCrazyDaveReanimID));
         if (daveReanim != nullptr) {
             int trackIdx = daveReanim->FindTrackIndex("Dave_handinghand");
             if (trackIdx >= 0) {
