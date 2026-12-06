@@ -1148,7 +1148,8 @@ void LawnApp::UpdateApp() {
 
 void LawnApp::ShowAwardScreen(AwardType theAwardType) {
     if (theAwardType == AwardType::AWARD_CREDITS_ZOMBIENOTE || theAwardType == AwardType::AWARD_PRECREDITS_ZOMBIENOTE || gInWorld6Ending) {
-        old_LawnApp_ShowAwardScreen(this, theAwardType);
+        AwardType endingType = (theAwardType == AwardType::AWARD_FORLEVEL) ? AwardType::AWARD_PRECREDITS_ZOMBIENOTE : theAwardType;
+        old_LawnApp_ShowAwardScreen(this, endingType);
         return;
     }
     if (IsAdventureMode() && mPlayerInfo != nullptr && gLastWonAdventureLevel >= 50 && gLastWonAdventureLevel <= 60) {
