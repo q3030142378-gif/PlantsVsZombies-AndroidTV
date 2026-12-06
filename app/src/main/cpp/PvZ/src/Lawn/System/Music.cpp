@@ -35,7 +35,7 @@
 
 void Music::StartGameMusic(bool theStart) {
     if (mApp != nullptr && mApp->mBoard != nullptr && !mApp->IsFinalBossLevel()) {
-        if (mApp->IsAdventureMode() && mApp->mBoard->mLevel == 50) {
+        if (mApp->IsAdventureMode() && !gForceLevel60 && mApp->mBoard->mLevel == 50) {
             PlayMusic(MusicTune::MUSIC_TUNE_ROOF_GRAZETHEROOF, -1, -1);
             return;
         }
@@ -438,7 +438,7 @@ void Music2::StartGameMusic(bool theStart) {
             } else if (lvl >= 51 && lvl <= 59) {
                 GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS);
                 return;
-            } else if (lvl == 60) {
+            } else if (lvl == 60 || gForceLevel60) {
                 GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_FINAL_BOSS_BRAINIAC_MANIAC);
                 return;
             }
