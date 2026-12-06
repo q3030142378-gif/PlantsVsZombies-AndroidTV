@@ -2452,7 +2452,11 @@ static Sexy::FreeTypeFont *MapImageFontToLuoli(const Sexy::ImageFont *font, bool
 int Sexy::ImageFont::StringWidthHook(const pvzstl::string &text) {
     bool outline = false;
     if (FreeTypeFont *ft = MapImageFontToLuoli(this, outline)) {
-        return ft->GetVTable()->StringWidth(ft, text);
+        int w = ft->GetVTable()->StringWidth(ft, text);
+        if (ft != Sexy::gLuoliFont12) {
+            w = w * 120 / 100;
+        }
+        return w;
     }
     return old_Sexy_ImageFont_StringWidth(this, text);
 }
@@ -2460,7 +2464,11 @@ int Sexy::ImageFont::StringWidthHook(const pvzstl::string &text) {
 int Sexy::ImageFont::StringWidthUnicodeHook(const pvzstl::wstring &text) {
     bool outline = false;
     if (FreeTypeFont *ft = MapImageFontToLuoli(this, outline)) {
-        return ft->GetVTable()->StringWidthUnicode(ft, text);
+        int w = ft->GetVTable()->StringWidthUnicode(ft, text);
+        if (ft != Sexy::gLuoliFont12) {
+            w = w * 120 / 100;
+        }
+        return w;
     }
     return old_Sexy_ImageFont_StringWidthUnicode(this, text);
 }
