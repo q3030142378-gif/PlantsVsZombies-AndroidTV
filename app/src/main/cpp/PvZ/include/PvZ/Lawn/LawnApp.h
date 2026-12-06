@@ -597,6 +597,7 @@ public:
     void CheckForGameEnd() {
         reinterpret_cast<void (*)(LawnApp *)>(LawnApp_CheckForGameEndAddr)(this);
     }
+    void CheckForGameEndHook();
     void UpdateSavingDingus() {
         reinterpret_cast<void (*)(LawnApp *)>(LawnApp_UpdateSavingDingusAddr)(this);
     }
@@ -735,6 +736,7 @@ inline void (*old_LawnApp_DoBackToMain)(LawnApp *lawnApp);
 
 inline void (*old_LawnApp_ShowAwardScreen)(LawnApp *lawnApp, AwardType a2);
 inline bool (*old_LawnApp_IsFirstTimeAdventureMode)(LawnApp *lawnApp);
+inline void (*old_LawnApp_CheckForGameEnd)(LawnApp *lawnApp);
 inline SeedType (*old_LawnApp_GetAwardSeedForLevel)(LawnApp *lawnApp, int theLevel);
 inline int gAwardSeedLevelOverride = -1;
 inline bool gForceLevel50 = false;
