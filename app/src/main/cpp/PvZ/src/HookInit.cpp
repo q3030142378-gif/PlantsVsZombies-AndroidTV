@@ -611,6 +611,7 @@ void InitHookFunction() {
     homura::HookFunc(Coin_GetFinalSeedPacketTypeAddr, &Coin::GetFinalSeedPacketTypeHook, &old_Coin_GetFinalSeedPacketType);
     homura::HookFunc(LawnApp_IsFirstTimeAdventureModeAddr, &LawnApp::IsFirstTimeAdventureModeHook, &old_LawnApp_IsFirstTimeAdventureMode);
     homura::HookFunc(LawnApp_CheckForGameEndAddr, &LawnApp::CheckForGameEndHook, &old_LawnApp_CheckForGameEnd);
+    homura::HookFunc(LawnApp_DrawCrazyDaveAddr, &LawnApp::DrawCrazyDaveHook, &old_LawnApp_DrawCrazyDave);
     homura::HookFunc(Board_ChooseSeedsOnCurrentLevelAddr, &Board::ChooseSeedsOnCurrentLevel, &old_Board_ChooseSeedsOnCurrentLevel);
 
 
