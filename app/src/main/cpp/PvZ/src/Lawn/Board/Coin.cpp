@@ -75,11 +75,15 @@ void Coin::Collect(int thePlayerIndex) {
     if (mApp != nullptr && mApp->IsAdventureMode() && mBoard != nullptr && mApp->mPlayerInfo != nullptr && IsLevelAward()) {
         int realLevel = mBoard->mLevel;
         if (realLevel == 60 || gForceLevel60) {
+            bool prevForce = gForceLevel60;
+            gForceLevel60 = true;
+            gInWorld6Ending = true;
             gLastWonAdventureLevel = -1;
             mBoard->mLevel = 50;
             mApp->mPlayerInfo->mLevel = 50;
             old_Coin_Collect(this, thePlayerIndex);
-            if (!gForceLevel60) {
+            gForceLevel60 = prevForce;
+            if (!prevForce) {
                 mBoard->mLevel = 60;
                 mApp->mPlayerInfo->mLevel = 60;
             }
