@@ -956,7 +956,26 @@ void Challenge::ScaryPotterOpenPot(GridItem *theScaryPot) {
 }
 
 void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
-    if (mApp->IsAdventureMode() && mBoard->mLevel == 50) {
+    if (mApp->IsAdventureMode() && mBoard != nullptr && mApp->mPlayerInfo != nullptr && (mBoard->mLevel == 60 || gForceLevel60)) {
+        bool prevForce = gForceLevel60;
+        gForceLevel60 = true;
+        mBoard->mLevel = 50;
+        mApp->mPlayerInfo->mLevel = 50;
+        if (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55) {
+        mApp->mGameMode = GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON;
+        old_Challenge_Update(this);
+        mApp->mGameMode = GameMode::GAMEMODE_ADVENTURE;
+        return;
+    }
+    old_Challenge_Update(this);
+        gForceLevel60 = prevForce;
+        if (!prevForce) {
+            mBoard->mLevel = 60;
+            mApp->mPlayerInfo->mLevel = 60;
+        }
+        return;
+    }
+    if (mApp->IsAdventureMode() && !gForceLevel60 && mBoard->mLevel == 50) {
         SeedBank *aSeedBank = mBoard->mSeedBank[thePlayerIndex];
         if (aSeedBank != nullptr && !mBoard->HasLevelAwardDropped()) {
             aSeedBank->UpdateConveyorBelt();

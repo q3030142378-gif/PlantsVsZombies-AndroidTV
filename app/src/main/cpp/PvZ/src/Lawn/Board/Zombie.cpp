@@ -11709,7 +11709,7 @@ void Zombie::BossSpawnContact() {
                 ZombieType::ZOMBIE_GARGANTUAR,
                 ZombieType::ZOMBIE_GIGA_GARGANTUAR,
             };
-            const bool isWorld6Boss = (!aIsHardMode && mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 60);
+            const bool isWorld6Boss = (!aIsHardMode && mApp->IsAdventureMode() && mBoard != nullptr && (mBoard->mLevel == 60 || gForceLevel60));
             const ZombieType *aZombieList = isWorld6Boss ? gBossZombieListWorld6 : (aIsHardMode ? gBossZombieListHard : gBossZombieList);
             int aZombieTypeCount = isWorld6Boss ? int(std::size(gBossZombieListWorld6)) : (aIsHardMode ? int(std::size(gBossZombieListHard)) : int(std::size(gBossZombieList)));
             if (mTargetRow == 0) {

@@ -1621,7 +1621,7 @@ void Board::GameButtonUp(GamepadButton theButton, int thePlayerIndex, unsigned i
 }
 
 Coin *Board::AddCoin(int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion) {
-    if (mApp->IsAdventureMode() && mLevel >= 50 && mLevel <= 59) {
+    if (mApp->IsAdventureMode() && !gForceLevel60 && mLevel >= 50 && mLevel <= 59) {
         const bool isAwardDrop = (theCoinMotion == CoinMotion::COIN_MOTION_FROM_BOSS)
             || (theCoinType == CoinType::COIN_FINAL_SEED_PACKET || theCoinType == CoinType::COIN_TROPHY || theCoinType == CoinType::COIN_AWARD_MONEY_BAG
                 || theCoinType == CoinType::COIN_AWARD_SILVER_SUNFLOWER || theCoinType == CoinType::COIN_AWARD_GOLD_SUNFLOWER || theCoinType == CoinType::COIN_NOTE
@@ -4376,6 +4376,17 @@ void Board::Update() {
         if (mApp->mPlayerInfo->mLevel < realLevel + 1) {
             mApp->mPlayerInfo->mLevel = realLevel + 1;
         }
+        vsai::Update(this);
+        return;
+    }
+    if (mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr && mLevel == 60 && mBoardFadeOutCounter < 0) {
+        gForceLevel60 = true;
+        mLevel = 50;
+        mApp->mPlayerInfo->mLevel = 50;
+        old_Board_Update(this);
+        gForceLevel60 = false;
+        mLevel = 60;
+        mApp->mPlayerInfo->mLevel = 60;
         vsai::Update(this);
         return;
     }
@@ -7157,19 +7168,21 @@ void Board::MapLoadedNetplayIds() {
 
 void Board::StartLevel() {
     if (mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
-        if (mLevel == 50) {
+        if (mLevel == 50 && !gForceLevel60) {
             mLevel = 10;
             mApp->mPlayerInfo->mLevel = 10;
             old_Board_StartLevel(this);
             mLevel = 50;
             mApp->mPlayerInfo->mLevel = 50;
             return;
-        } else if (mLevel == 60) {
+        } else if (mLevel == 60 || gForceLevel60) {
             mLevel = 50;
             mApp->mPlayerInfo->mLevel = 50;
             old_Board_StartLevel(this);
-            mLevel = 60;
-            mApp->mPlayerInfo->mLevel = 60;
+            if (!gForceLevel60) {
+                mLevel = 60;
+                mApp->mPlayerInfo->mLevel = 60;
+            }
             return;
         } else if (mLevel == 55) {
             mApp->mGameMode = GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON;
