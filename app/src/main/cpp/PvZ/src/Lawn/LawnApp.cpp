@@ -26,6 +26,7 @@
 #include "PvZ/Lawn/Board/Challenge.h"
 #include "PvZ/Lawn/Board/CutScene.h"
 #include "PvZ/Lawn/Board/Plant.h"
+#include "PvZ/SexyAppFramework/Graphics/Font.h"
 #include "PvZ/TodLib/Effect/Reanimator.h"
 #include "PvZ/Lawn/GamepadControls.h"
 #include "PvZ/Lawn/System/Music.h"
