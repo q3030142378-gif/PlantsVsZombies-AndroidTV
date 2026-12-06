@@ -2368,14 +2368,12 @@ bool LawnApp::IsFirstTimeAdventureModeHook() {
 void LawnApp::CheckForGameEndHook() {
     if (IsAdventureMode() && mPlayerInfo != nullptr && mBoard != nullptr && mBoard->mLevel == 60 && mBoard->mBoardFadeOutCounter >= 0 && mBoard->mBoardFadeOutCounter <= 5) {
         gForceLevel60 = true;
-        gLastWonAdventureLevel = 60;
+        gLastWonAdventureLevel = -1;
         mBoard->mLevel = 50;
         mPlayerInfo->mLevel = 50;
         old_LawnApp_CheckForGameEnd(this);
         gForceLevel60 = false;
-        if (mBoard == nullptr) {
-            mPlayerInfo->mLevel = 61;
-        } else {
+        if (mBoard != nullptr) {
             mBoard->mLevel = 60;
             mPlayerInfo->mLevel = 60;
         }
