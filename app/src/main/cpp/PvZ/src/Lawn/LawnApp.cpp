@@ -1966,6 +1966,20 @@ void LawnApp::PreNewGame(GameMode theGameMode, bool theLookForSavedGame) {
         }
         return;
     }
+    if (theGameMode == GameMode::GAMEMODE_ADVENTURE && mPlayerInfo != nullptr && mPlayerInfo->mLevel == 60) {
+        gForceLevel60 = true;
+        mPlayerInfo->mLevel = 50;
+        old_LawnApp_PreNewGame(this, theGameMode, false);
+        mPlayerInfo->mLevel = 60;
+        if (mBoard != nullptr) {
+            mBoard->mLevel = 60;
+        }
+        gForceLevel60 = false;
+        if (mMusic != nullptr) {
+            mMusic->GetVTable()->StartGameMusic(mMusic, true);
+        }
+        return;
+    }
     old_LawnApp_PreNewGame(this, theGameMode, theLookForSavedGame);
 }
 
@@ -2352,6 +2366,21 @@ bool LawnApp::IsFirstTimeAdventureModeHook() {
 
 
 void LawnApp::CheckForGameEndHook() {
+    if (IsAdventureMode() && mPlayerInfo != nullptr && mBoard != nullptr && mBoard->mLevel == 60 && mBoard->mBoardFadeOutCounter >= 0 && mBoard->mBoardFadeOutCounter <= 5) {
+        gForceLevel60 = true;
+        gLastWonAdventureLevel = 60;
+        mBoard->mLevel = 50;
+        mPlayerInfo->mLevel = 50;
+        old_LawnApp_CheckForGameEnd(this);
+        gForceLevel60 = false;
+        if (mBoard == nullptr) {
+            mPlayerInfo->mLevel = 61;
+        } else {
+            mBoard->mLevel = 60;
+            mPlayerInfo->mLevel = 60;
+        }
+        return;
+    }
     if (IsAdventureMode() && mPlayerInfo != nullptr && mBoard != nullptr && mBoard->mLevel >= 50 && mBoard->mLevel <= 59 && mBoard->mBoardFadeOutCounter >= 0 && mBoard->mBoardFadeOutCounter <= 5) {
         int wonLevel = mBoard->mLevel;
         gLastWonAdventureLevel = wonLevel;
