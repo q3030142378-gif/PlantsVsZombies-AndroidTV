@@ -1739,7 +1739,7 @@ bool LawnApp::IsFinalBossLevel() const {
         return true;
     }
 
-    return IsAdventureMode() && mPlayerInfo->mLevel == 60;
+    return IsAdventureMode() && (mPlayerInfo->mLevel == 60 || gForceLevel60);
 }
 
 PottedPlant *LawnApp::GetPottedPlantByIndex(int thePottedPlantIndex) const {
