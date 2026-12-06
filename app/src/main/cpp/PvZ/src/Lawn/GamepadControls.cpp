@@ -185,7 +185,7 @@ void GamepadControls_UpdateOriginal(GamepadControls *gamepadControls, float dt) 
                 } else if (coin->IsSun() || coin->mType == CoinType::COIN_VS_PLANT_TROPHY) {
                     coin->MouseDown(gamepadControls->mCursorPositionX, gamepadControls->mCursorPositionY, 1);
                 }
-            } else if ((gameMode != GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && !(gamepadControls->mApp->IsAdventureMode() && gamepadControls->mBoard != nullptr && gamepadControls->mBoard->mLevel == 55)) && gamepadControls->mGamepadState != BaseGamepadControls::MOVEMENT_STATE_DIG_HOLD
+            } else if (gameMode != GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && gamepadControls->mGamepadState != BaseGamepadControls::MOVEMENT_STATE_DIG_HOLD
                        && coin->mType == CoinType::COIN_USABLE_SEED_PACKET) {
                 gamepadControls->mBoard->RefreshSeedPacketFromCursor(gamepadControls->mPlayerIndex);
                 coin->GamepadCursorOver(gamepadControls->mPlayerIndex);
@@ -240,7 +240,7 @@ void GamepadControls_UpdateOriginal(GamepadControls *gamepadControls, float dt) 
         }
     }
 
-    if ((gamepadControls->mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && !(gamepadControls->mApp->IsAdventureMode() && gamepadControls->mBoard != nullptr && gamepadControls->mBoard->mLevel == 55)) && gamepadControls->mGamepadState != BaseGamepadControls::MOVEMENT_STATE_DIG_HOLD) {
+    if (gamepadControls->mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON && gamepadControls->mGamepadState != BaseGamepadControls::MOVEMENT_STATE_DIG_HOLD) {
         Coin *coin = nullptr;
         while (gamepadControls->mBoard->IterateCoins(coin)) {
             if (gamepadControls->mApp->mGameMode == GameMode::GAMEMODE_MP_VS) {
