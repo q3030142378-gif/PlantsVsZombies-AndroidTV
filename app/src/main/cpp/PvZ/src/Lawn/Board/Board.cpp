@@ -1621,6 +1621,11 @@ void Board::GameButtonUp(GamepadButton theButton, int thePlayerIndex, unsigned i
 }
 
 Coin *Board::AddCoin(int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion) {
+    if (mApp->IsAdventureMode() && (mLevel == 60 || gForceLevel60) && theCoinMotion == CoinMotion::COIN_MOTION_FROM_BOSS) {
+        if (!mApp->HasFinishedAdventure() && (theCoinType == CoinType::COIN_AWARD_MONEY_BAG || theCoinType == CoinType::COIN_AWARD_BAG_DIAMOND)) {
+            theCoinType = mApp->EarnedGoldTrophy() ? CoinType::COIN_AWARD_GOLD_SUNFLOWER : CoinType::COIN_AWARD_SILVER_SUNFLOWER;
+        }
+    }
     if (mApp->IsAdventureMode() && !gForceLevel60 && mLevel >= 50 && mLevel <= 59) {
         const bool isAwardDrop = (theCoinMotion == CoinMotion::COIN_MOTION_FROM_BOSS)
             || (theCoinType == CoinType::COIN_FINAL_SEED_PACKET || theCoinType == CoinType::COIN_TROPHY || theCoinType == CoinType::COIN_AWARD_MONEY_BAG
