@@ -612,6 +612,13 @@ void InitHookFunction() {
     homura::HookFunc(LawnApp_IsFirstTimeAdventureModeAddr, &LawnApp::IsFirstTimeAdventureModeHook, &old_LawnApp_IsFirstTimeAdventureMode);
     homura::HookFunc(LawnApp_CheckForGameEndAddr, &LawnApp::CheckForGameEndHook, &old_LawnApp_CheckForGameEnd);
     homura::HookFunc(LawnApp_DrawCrazyDaveAddr, &LawnApp::DrawCrazyDaveHook, &old_LawnApp_DrawCrazyDave);
+    homura::HookFunc(Sexy_ImageFont_DrawStringAddr, &Sexy::ImageFont::DrawStringHook, &Sexy::old_Sexy_ImageFont_DrawString);
+    homura::HookFunc(Sexy_ImageFont_DrawStringUnicodeAddr, &Sexy::ImageFont::DrawStringUnicodeHook, &Sexy::old_Sexy_ImageFont_DrawStringUnicode);
+    homura::HookFunc(Sexy_ImageFont_DrawStringExAddr, &Sexy::ImageFont::DrawStringExHook, &Sexy::old_Sexy_ImageFont_DrawStringEx);
+    homura::HookFunc(Sexy_ImageFont_StringWidthAddr, &Sexy::ImageFont::StringWidthHook, &Sexy::old_Sexy_ImageFont_StringWidth);
+    homura::HookFunc(Sexy_ImageFont_StringWidthUnicodeAddr, &Sexy::ImageFont::StringWidthUnicodeHook, &Sexy::old_Sexy_ImageFont_StringWidthUnicode);
+    homura::HookFunc(Sexy_ImageFont_CharWidthAddr, &Sexy::ImageFont::CharWidthHook, &Sexy::old_Sexy_ImageFont_CharWidth);
+    homura::HookFunc(Sexy_ImageFont_CharWidthKernAddr, &Sexy::ImageFont::CharWidthKernHook, &Sexy::old_Sexy_ImageFont_CharWidthKern);
     homura::HookFunc(Board_ChooseSeedsOnCurrentLevelAddr, &Board::ChooseSeedsOnCurrentLevel, &old_Board_ChooseSeedsOnCurrentLevel);
 
 

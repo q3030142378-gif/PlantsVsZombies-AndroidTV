@@ -373,6 +373,13 @@ bool LoadGameMain() {
     LawnApp_CrazyDaveStopTalkingAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp20CrazyDaveStopTalkingEv");
     LawnApp_CrazyDaveTalkIndexAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp18CrazyDaveTalkIndexEi");
     LawnApp_DrawCrazyDaveAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp13DrawCrazyDaveEPN4Sexy8GraphicsE");
+    Sexy_ImageFont_DrawStringAddr = GetLibGameMain().GetSymbol("_ZN4Sexy9ImageFont10DrawStringEPNS_8GraphicsEiiRKSsRKNS_5ColorERKNS_5TRectIiEE");
+    Sexy_ImageFont_DrawStringUnicodeAddr = GetLibGameMain().GetSymbol("_ZN4Sexy9ImageFont10DrawStringEPNS_8GraphicsEiiRKSbIiSt11char_traitsIiESaIiEERKNS_5ColorERKNS_5TRectIiEE");
+    Sexy_ImageFont_DrawStringExAddr = GetLibGameMain().GetSymbol("_ZN4Sexy9ImageFont12DrawStringExEPNS_8GraphicsEiiRKSsRKNS_5ColorEPKNS_5TRectIiEEPSt4listIS9_SaIS9_EEPi");
+    Sexy_ImageFont_StringWidthAddr = GetLibGameMain().GetSymbol("_ZN4Sexy9ImageFont11StringWidthERKSs");
+    Sexy_ImageFont_StringWidthUnicodeAddr = GetLibGameMain().GetSymbol("_ZN4Sexy9ImageFont11StringWidthERKSbIiSt11char_traitsIiESaIiEE");
+    Sexy_ImageFont_CharWidthAddr = GetLibGameMain().GetSymbol("_ZN4Sexy9ImageFont9CharWidthEi");
+    Sexy_ImageFont_CharWidthKernAddr = GetLibGameMain().GetSymbol("_ZN4Sexy9ImageFont13CharWidthKernEii");
     LawnApp_NextTestDialogAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp14NextTestDialogEv");
     LawnApp_EarnedGoldTrophyAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp16EarnedGoldTrophyEv");
     LawnApp_RemoveReanimationAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp17RemoveReanimationE13ReanimationID");
