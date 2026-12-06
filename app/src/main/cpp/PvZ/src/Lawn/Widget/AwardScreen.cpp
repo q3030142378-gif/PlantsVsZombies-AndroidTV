@@ -132,10 +132,15 @@ void AwardScreen::StartButtonPressedHook() {
             old_AwardScreen_StartButtonPressed(this);
             return;
         }
+        if (nextLevel == 55) {
+            mApp->mPlayerInfo->SetFlag(1 << 20, true);
+            mApp->mPlayerInfo->SaveDetails();
+            mApp->mPlayerInfo->mLevel = 15;
+            old_AwardScreen_StartButtonPressed(this);
+            mApp->mPlayerInfo->mLevel = 55;
+            return;
+        }
         if (nextLevel >= 51 && nextLevel <= 60) {
-            if (nextLevel == 55) {
-                mApp->mPlayerInfo->SetFlag(1 << 20, true);
-            }
             mApp->mPlayerInfo->SaveDetails();
             mApp->KillAwardScreen();
             mApp->PreNewGame(GameMode::GAMEMODE_ADVENTURE, false);
