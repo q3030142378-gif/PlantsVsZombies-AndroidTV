@@ -961,13 +961,7 @@ void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
         gForceLevel60 = true;
         mBoard->mLevel = 50;
         mApp->mPlayerInfo->mLevel = 50;
-        if (mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 55) {
-        mApp->mGameMode = GameMode::GAMEMODE_CHALLENGE_HEAVY_WEAPON;
-        old_Challenge_Update(this);
-        mApp->mGameMode = GameMode::GAMEMODE_ADVENTURE;
-        return;
-    }
-    old_Challenge_Update(this);
+        old_Challenge_UpdateConveyorBelt(this, thePlayerIndex);
         gForceLevel60 = prevForce;
         if (!prevForce) {
             mBoard->mLevel = 60;
