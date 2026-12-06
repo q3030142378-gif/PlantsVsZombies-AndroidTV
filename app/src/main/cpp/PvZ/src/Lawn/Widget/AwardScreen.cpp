@@ -55,6 +55,9 @@ inline void SyncWonLevelFromPending(LawnApp *mApp) {
 }
 
 bool AwardScreen::IsPaperNote() {
+    if (gInWorld6Ending || mAwardType == AwardType::AWARD_CREDITS_ZOMBIENOTE || mAwardType == AwardType::AWARD_PRECREDITS_ZOMBIENOTE) {
+        return true;
+    }
     SyncWonLevelFromPending(mApp);
     if (mApp != nullptr && mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
         int lvl = mApp->mPlayerInfo->mLevel;
@@ -75,6 +78,22 @@ void AwardScreen::DrawBottom(Sexy::Graphics *g, const pvzstl::string &theTitle, 
 }
 
 void AwardScreen::Draw(Sexy::Graphics *g) {
+    if (gInWorld6Ending || mAwardType == AwardType::AWARD_CREDITS_ZOMBIENOTE || mAwardType == AwardType::AWARD_PRECREDITS_ZOMBIENOTE) {
+        int savedLevel = (mApp != nullptr && mApp->mPlayerInfo != nullptr) ? mApp->mPlayerInfo->mLevel : 1;
+        AwardType savedType = mAwardType;
+        if (mApp != nullptr && mApp->mPlayerInfo != nullptr) {
+            mApp->mPlayerInfo->mLevel = 1;
+        }
+        if (mAwardType == AwardType::AWARD_FORLEVEL) {
+            mAwardType = AwardType::AWARD_PRECREDITS_ZOMBIENOTE;
+        }
+        old_AwardScreen_Draw(this, g);
+        if (mApp != nullptr && mApp->mPlayerInfo != nullptr) {
+            mApp->mPlayerInfo->mLevel = savedLevel;
+        }
+        mAwardType = savedType;
+        return;
+    }
     SyncWonLevelFromPending(mApp);
     if (mApp == nullptr || mApp->mPlayerInfo == nullptr || !mApp->IsAdventureMode()) {
         old_AwardScreen_Draw(this, g);
@@ -124,6 +143,19 @@ void AwardScreen::Draw(Sexy::Graphics *g) {
 }
 
 void AwardScreen::StartButtonPressedHook() {
+    if (gInWorld6Ending || mAwardType == AwardType::AWARD_CREDITS_ZOMBIENOTE || mAwardType == AwardType::AWARD_PRECREDITS_ZOMBIENOTE) {
+        gInWorld6Ending = false;
+        gLastWonAdventureLevel = -1;
+        if (mApp != nullptr && mApp->mPlayerInfo != nullptr) {
+            mApp->mPlayerInfo->mLevel = 1;
+            mApp->mPlayerInfo->SaveDetails();
+        }
+        if (mAwardType == AwardType::AWARD_FORLEVEL) {
+            mAwardType = AwardType::AWARD_PRECREDITS_ZOMBIENOTE;
+        }
+        old_AwardScreen_StartButtonPressed(this);
+        return;
+    }
     SyncWonLevelFromPending(mApp);
     gLastWonAdventureLevel = -1;
     if (mApp != nullptr && mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
