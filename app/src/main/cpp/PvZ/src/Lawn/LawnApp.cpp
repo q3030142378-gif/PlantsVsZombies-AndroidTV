@@ -2412,7 +2412,7 @@ void LawnApp::DrawCrazyDaveHook(Sexy::Graphics *g) {
             if (trackIdx >= 0) {
                 Sexy::SexyTransform2D mat;
                 daveReanim->GetTrackMatrix(trackIdx, mat);
-                Plant::DrawSeedType(g, SeedType::SEED_MELONPULT, SeedType::SEED_NONE, DrawVariation::VARIATION_NORMAL, mat.m[0][2] - 35.0f, mat.m[1][2] - 55.0f);
+                Plant::DrawSeedType(g, SeedType::SEED_DOOMSHROOM, SeedType::SEED_NONE, DrawVariation::VARIATION_NORMAL, mat.m[0][2] - 35.0f, mat.m[1][2] - 55.0f);
             }
         }
     }
