@@ -2346,3 +2346,26 @@ bool LawnApp::IsFirstTimeAdventureModeHook() {
     }
     return old_LawnApp_IsFirstTimeAdventureMode(this);
 }
+
+
+void LawnApp::CheckForGameEndHook() {
+    if (IsAdventureMode() && mPlayerInfo != nullptr && mBoard != nullptr && mBoard->mLevel >= 50 && mBoard->mLevel <= 59 && mBoard->mBoardFadeOutCounter >= 0 && mBoard->mBoardFadeOutCounter <= 5) {
+        int wonLevel = mBoard->mLevel;
+        gLastWonAdventureLevel = wonLevel;
+        mBoard->mLevel = 2;
+        mPlayerInfo->mLevel = 2;
+        old_LawnApp_CheckForGameEnd(this);
+        if (mBoard == nullptr) {
+            mPlayerInfo->mLevel = wonLevel + 1;
+            if (wonLevel == 50 && gPreLevelFlags >= 0) {
+                mPlayerInfo->mFlags = gPreLevelFlags;
+                gPreLevelFlags = -1;
+            }
+        } else {
+            mBoard->mLevel = wonLevel;
+            mPlayerInfo->mLevel = wonLevel + 1;
+        }
+        return;
+    }
+    old_LawnApp_CheckForGameEnd(this);
+}
