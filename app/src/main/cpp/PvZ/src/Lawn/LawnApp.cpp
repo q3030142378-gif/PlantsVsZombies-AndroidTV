@@ -1147,6 +1147,10 @@ void LawnApp::UpdateApp() {
 }
 
 void LawnApp::ShowAwardScreen(AwardType theAwardType) {
+    if (theAwardType == AwardType::AWARD_CREDITS_ZOMBIENOTE || theAwardType == AwardType::AWARD_PRECREDITS_ZOMBIENOTE || gInWorld6Ending) {
+        old_LawnApp_ShowAwardScreen(this, theAwardType);
+        return;
+    }
     if (IsAdventureMode() && mPlayerInfo != nullptr && gLastWonAdventureLevel >= 50 && gLastWonAdventureLevel <= 60) {
         int wonLevel = gLastWonAdventureLevel;
         gLastWonAdventureLevel = -1;
@@ -2368,6 +2372,7 @@ bool LawnApp::IsFirstTimeAdventureModeHook() {
 void LawnApp::CheckForGameEndHook() {
     if (IsAdventureMode() && mPlayerInfo != nullptr && mBoard != nullptr && mBoard->mLevel == 60 && mBoard->mBoardFadeOutCounter >= 0 && mBoard->mBoardFadeOutCounter <= 5) {
         gForceLevel60 = true;
+        gInWorld6Ending = true;
         gLastWonAdventureLevel = -1;
         mBoard->mLevel = 50;
         mPlayerInfo->mLevel = 50;
