@@ -34,14 +34,21 @@
 #define LOWORD(a) ((a) & 0xFFFF)
 
 void Music::StartGameMusic(bool theStart) {
-    if (mApp != nullptr && mApp->mBoard != nullptr && !mApp->IsFinalBossLevel()) {
-        if (mApp->IsAdventureMode() && !gForceLevel60 && mApp->mBoard->mLevel == 50) {
-            PlayMusic(MusicTune::MUSIC_TUNE_ROOF_GRAZETHEROOF, -1, -1);
-            return;
-        }
-        if (mApp->mBoard->mBackground == BackgroundType::BACKGROUND_6_BOSS) {
-            PlayMusic(MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS, -1, -1);
-            return;
+    if (mApp != nullptr && mApp->mBoard != nullptr && !mApp->IsFinalBossLevel() && !gForceLevel60) {
+        if (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO) {
+            if (mApp->IsAdventureMode() && mApp->mBoard->mLevel >= 50 && mApp->mBoard->mLevel <= 59) {
+                PlayMusic(MusicTune::MUSIC_TUNE_CHOOSE_YOUR_SEEDS, -1, -1);
+                return;
+            }
+        } else {
+            if (mApp->IsAdventureMode() && mApp->mBoard->mLevel == 50) {
+                PlayMusic(MusicTune::MUSIC_TUNE_ROOF_GRAZETHEROOF, -1, -1);
+                return;
+            }
+            if (mApp->mBoard->mBackground == BackgroundType::BACKGROUND_6_BOSS) {
+                PlayMusic(MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS, -1, -1);
+                return;
+            }
         }
     }
     old_Music_StartGameMusic(this, theStart);
@@ -432,18 +439,41 @@ void Music2::StartGameMusic(bool theStart) {
     if (theStart && mApp != nullptr) {
         if (mApp->IsAdventureMode() && mApp->mBoard != nullptr) {
             int lvl = mApp->mBoard->mLevel;
-            if (lvl == 50) {
-                GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_ROOF_GRAZETHEROOF);
+            if (lvl == 60 || gForceLevel60) {
+                if (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO) {
+                    GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_TITLE_CRAZY_DAVE_MAIN_THEME);
+                    return;
+                }
+                int savedBoardLvl = mApp->mBoard->mLevel;
+                int savedPlayerLvl = (mApp->mPlayerInfo != nullptr) ? mApp->mPlayerInfo->mLevel : 50;
+                mApp->mBoard->mLevel = 50;
+                if (mApp->mPlayerInfo != nullptr) {
+                    mApp->mPlayerInfo->mLevel = 50;
+                }
+                old_Music2_StartGameMusic(this, theStart);
+                mApp->mBoard->mLevel = savedBoardLvl;
+                if (mApp->mPlayerInfo != nullptr) {
+                    mApp->mPlayerInfo->mLevel = savedPlayerLvl;
+                }
+                return;
+            } else if (lvl == 50) {
+                MusicTune tune = (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO)
+                    ? MusicTune::MUSIC_TUNE_CHOOSE_YOUR_SEEDS
+                    : MusicTune::MUSIC_TUNE_ROOF_GRAZETHEROOF;
+                GetVTable()->MakeSureMusicIsPlaying(this, tune);
                 return;
             } else if (lvl >= 51 && lvl <= 59) {
-                GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS);
-                return;
-            } else if (lvl == 60 || gForceLevel60) {
-                GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_FINAL_BOSS_BRAINIAC_MANIAC);
+                MusicTune tune = (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO)
+                    ? MusicTune::MUSIC_TUNE_CHOOSE_YOUR_SEEDS
+                    : MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS;
+                GetVTable()->MakeSureMusicIsPlaying(this, tune);
                 return;
             }
         } else if (mApp->mGameMode == GameMode::GAMEMODE_SURVIVAL_ENDLESS_STAGE_6) {
-            GetVTable()->MakeSureMusicIsPlaying(this, MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS);
+            MusicTune tune = (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO)
+                ? MusicTune::MUSIC_TUNE_CHOOSE_YOUR_SEEDS
+                : MusicTune::MUSIC_TUNE_NIGHT_MOONGRAINS;
+            GetVTable()->MakeSureMusicIsPlaying(this, tune);
             return;
         }
     }
