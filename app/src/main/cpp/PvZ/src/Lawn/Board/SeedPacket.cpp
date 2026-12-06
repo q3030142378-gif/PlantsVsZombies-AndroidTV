@@ -355,8 +355,8 @@ void DrawSeedPacket(Sexy::Graphics *g,
             } else if (celToDraw == 1) {
                 int w = int(Sexy::IMAGE_SEEDS->GetCelWidth() * g->mScaleX);
                 int h = int(Sexy::IMAGE_SEEDS->GetCelHeight() * g->mScaleY);
-                int insetX = std::max(1, int(2.0f * g->mScaleX));
-                int insetY = std::max(1, int(2.0f * g->mScaleY));
+                int insetX = std::max(1, int(1.0f * g->mScaleX + 0.5f));
+                int insetY = std::max(1, int(1.0f * g->mScaleY + 0.5f));
                 g->PushState();
                 g->ClipRect(int(x) + insetX, int(y) + insetY, w - insetX * 2, h - insetY * 2);
                 TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDS, x, y, celToDraw, 0, g->mScaleX, g->mScaleY);

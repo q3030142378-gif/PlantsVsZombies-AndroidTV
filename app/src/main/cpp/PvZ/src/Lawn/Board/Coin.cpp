@@ -18,6 +18,7 @@
  */
 
 #include "PvZ/Lawn/Board/Coin.h"
+#include "PvZ/Lawn/Board/Plant.h"
 #include "PvZ/Lawn/System/PlayerInfo.h"
 #include "PvZ/GlobalVariable.h"
 #include "PvZ/Lawn/Board/Board.h"
@@ -698,7 +699,8 @@ void Coin::Draw(Graphics *g) {
         return;
     } else if (mType == CoinType::COIN_FINAL_SEED_PACKET) {
         const SeedType aSeedType = GetFinalSeedPacketType();
-        g->SetScale(mScale, mScale, 0.0f, 0.0f);
+        float drawScale = (Plant::IsUpgrade(aSeedType) && mScale <= 1.0f) ? 1.01f : mScale;
+        g->SetScale(drawScale, drawScale, 0.0f, 0.0f);
         DrawSeedPacket(g, 0.5f * (mWidth - mScale * mWidth) + mPosX, 0.5f * (mHeight - mScale * mHeight) + mPosY, aSeedType, SeedType::SEED_NONE, 0.0f, 255, true, false, false, true);
         g->SetScale(1.0f, 1.0f, 0.0f, 0.0f);
         return;
