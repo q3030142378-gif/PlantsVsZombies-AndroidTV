@@ -18,6 +18,7 @@
  */
 
 #include "PvZ/HookInit.h"
+#include "PvZ/SexyAppFramework/Graphics/Font.h"
 #include "Homura/HookUtils.h"
 #include "Homura/MemberUtils.h"
 #include "PvZ/Android/IntroVideo.h"
