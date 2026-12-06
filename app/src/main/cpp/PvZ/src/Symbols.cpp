@@ -372,6 +372,7 @@ bool LoadGameMain() {
     LawnApp_GetPottedPlantByIndexAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp21GetPottedPlantByIndexEi");
     LawnApp_CrazyDaveStopTalkingAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp20CrazyDaveStopTalkingEv");
     LawnApp_CrazyDaveTalkIndexAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp18CrazyDaveTalkIndexEi");
+    LawnApp_DrawCrazyDaveAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp13DrawCrazyDaveEPN4Sexy8GraphicsE");
     LawnApp_NextTestDialogAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp14NextTestDialogEv");
     LawnApp_EarnedGoldTrophyAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp16EarnedGoldTrophyEv");
     LawnApp_RemoveReanimationAddr = GetLibGameMain().GetSymbol("_ZN7LawnApp17RemoveReanimationE13ReanimationID");
