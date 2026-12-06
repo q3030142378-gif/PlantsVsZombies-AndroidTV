@@ -25,6 +25,8 @@
 #include "PvZ/Lawn/Board/Board.h"
 #include "PvZ/Lawn/Board/Challenge.h"
 #include "PvZ/Lawn/Board/CutScene.h"
+#include "PvZ/Lawn/Board/Plant.h"
+#include "PvZ/TodLib/Effect/Reanimator.h"
 #include "PvZ/Lawn/GamepadControls.h"
 #include "PvZ/Lawn/System/Music.h"
 #include "PvZ/Lawn/System/SaveGame.h"
@@ -2398,4 +2400,20 @@ void LawnApp::CheckForGameEndHook() {
         return;
     }
     old_LawnApp_CheckForGameEnd(this);
+}
+
+
+void LawnApp::DrawCrazyDaveHook(Sexy::Graphics *g) {
+    old_LawnApp_DrawCrazyDave(this, g);
+    if (mCrazyDaveMessageIndex == 6502 && mCrazyDaveState != CrazyDaveState::CRAZY_DAVE_OFF) {
+        Reanimation *daveReanim = ReanimationTryToGet(mCrazyDaveReanimID);
+        if (daveReanim != nullptr) {
+            int trackIdx = daveReanim->FindTrackIndex("Dave_handinghand");
+            if (trackIdx >= 0) {
+                Sexy::SexyTransform2D mat;
+                daveReanim->GetTrackMatrix(trackIdx, mat);
+                Plant::DrawSeedType(g, SeedType::SEED_MELONPULT, SeedType::SEED_NONE, DrawVariation::VARIATION_NORMAL, mat.m[0][2] - 35.0f, mat.m[1][2] - 55.0f);
+            }
+        }
+    }
 }
