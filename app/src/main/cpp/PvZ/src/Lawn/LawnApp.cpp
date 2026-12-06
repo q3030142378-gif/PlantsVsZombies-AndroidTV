@@ -1241,6 +1241,12 @@ void LawnApp::_destructor() {
     delete addonFonts.JN_BOBO_HEI32;
     delete addonFonts.JN_BOBO_HEI36;
     delete addonFonts.TIEJILI_SC;
+    delete gLuoliFont12; gLuoliFont12 = nullptr;
+    delete gLuoliFont16; gLuoliFont16 = nullptr;
+    delete gLuoliFont18; gLuoliFont18 = nullptr;
+    delete gLuoliFont20; gLuoliFont20 = nullptr;
+    delete gLuoliFont24; gLuoliFont24 = nullptr;
+    delete gLuoliFont28; gLuoliFont28 = nullptr;
 
     old_LawnApp__destructor(this);
 }
@@ -1397,6 +1403,12 @@ void LawnApp::LoadingThreadProc() {
     addonFonts.JN_BOBO_HEI32 = new FreeTypeFont(this, "addonFiles/data/JNBoBoHei.ttf", 32, false, false, false);
     addonFonts.JN_BOBO_HEI36 = new FreeTypeFont(this, "addonFiles/data/JNBoBoHei.ttf", 36, false, false, false);
     addonFonts.TIEJILI_SC = new FreeTypeFont(this, "addonFiles/data/TiejiliSC.ttf", 16, false, false, false);
+    gLuoliFont12 = new FreeTypeFont(this, "addonFiles/data/LuoliTi.ttf", 13, false, false, false);
+    gLuoliFont16 = new FreeTypeFont(this, "addonFiles/data/LuoliTi.ttf", 17, false, false, false);
+    gLuoliFont18 = new FreeTypeFont(this, "addonFiles/data/LuoliTi.ttf", 20, false, false, false);
+    gLuoliFont20 = new FreeTypeFont(this, "addonFiles/data/LuoliTi.ttf", 22, false, false, false);
+    gLuoliFont24 = new FreeTypeFont(this, "addonFiles/data/LuoliTi.ttf", 26, false, false, false);
+    gLuoliFont28 = new FreeTypeFont(this, "addonFiles/data/LuoliTi.ttf", 30, false, false, false);
 
     // //试图修复偶现的地图错位现象。不知道是否有效
     // LawnApp_Load(lawnApp,"DelayLoad_Background1");
@@ -2416,4 +2428,94 @@ void LawnApp::DrawCrazyDaveHook(Sexy::Graphics *g) {
             }
         }
     }
+}
+
+
+static Sexy::FreeTypeFont *MapImageFontToLuoli(const Sexy::ImageFont *font, bool &outOutline) {
+    outOutline = false;
+    if (font == nullptr) {
+        return nullptr;
+    }
+    const void *ptr = static_cast<const void *>(font);
+    if (ptr == Sexy::FONT_BRIANNETOD12) return Sexy::gLuoliFont12;
+    if (ptr == Sexy::FONT_BRIANNETOD16) return Sexy::gLuoliFont16;
+    if (ptr == Sexy::FONT_HOUSEOFTERROR16) return Sexy::gLuoliFont16;
+    if (ptr == Sexy::FONT_HOUSEOFTERROR20) return Sexy::gLuoliFont20;
+    if (ptr == Sexy::FONT_DWARVENTODCRAFT12) { outOutline = true; return Sexy::gLuoliFont12; }
+    if (ptr == Sexy::FONT_DWARVENTODCRAFT18) { outOutline = true; return Sexy::gLuoliFont18; }
+    if (ptr == Sexy::FONT_DWARVENTODCRAFT24) { outOutline = true; return Sexy::gLuoliFont24; }
+    if (ptr == Sexy::FONT_HOUSEOFTERROR28) { outOutline = true; return Sexy::gLuoliFont28; }
+    return nullptr;
+}
+
+int Sexy::ImageFont::StringWidthHook(const pvzstl::string &text) {
+    bool outline = false;
+    if (FreeTypeFont *ft = MapImageFontToLuoli(this, outline)) {
+        return ft->GetVTable()->StringWidth(ft, text);
+    }
+    return old_Sexy_ImageFont_StringWidth(this, text);
+}
+
+int Sexy::ImageFont::StringWidthUnicodeHook(const pvzstl::wstring &text) {
+    bool outline = false;
+    if (FreeTypeFont *ft = MapImageFontToLuoli(this, outline)) {
+        return ft->GetVTable()->StringWidthUnicode(ft, text);
+    }
+    return old_Sexy_ImageFont_StringWidthUnicode(this, text);
+}
+
+int Sexy::ImageFont::CharWidthHook(int character) {
+    bool outline = false;
+    if (FreeTypeFont *ft = MapImageFontToLuoli(this, outline)) {
+        return ft->GetVTable()->CharWidth(ft, character);
+    }
+    return old_Sexy_ImageFont_CharWidth(this, character);
+}
+
+int Sexy::ImageFont::CharWidthKernHook(int character, int previousCharacter) {
+    bool outline = false;
+    if (FreeTypeFont *ft = MapImageFontToLuoli(this, outline)) {
+        return ft->GetVTable()->CharWidthKern(ft, character, previousCharacter);
+    }
+    return old_Sexy_ImageFont_CharWidthKern(this, character, previousCharacter);
+}
+
+void Sexy::ImageFont::DrawStringHook(Graphics *graphics, int x, int y, const pvzstl::string &text, const Color &color, const TRect<int> &clipRect) {
+    bool outline = false;
+    if (FreeTypeFont *ft = MapImageFontToLuoli(this, outline)) {
+        if (outline) {
+            ft->GetVTable()->DrawString(ft, graphics, x + 1, y + 1, text, Color(0, 0, 0, color.mAlpha), clipRect);
+        }
+        ft->GetVTable()->DrawString(ft, graphics, x, y, text, color, clipRect);
+        return;
+    }
+    old_Sexy_ImageFont_DrawString(this, graphics, x, y, text, color, clipRect);
+}
+
+void Sexy::ImageFont::DrawStringUnicodeHook(Graphics *graphics, int x, int y, const pvzstl::wstring &text, const Color &color, const TRect<int> &clipRect) {
+    bool outline = false;
+    if (FreeTypeFont *ft = MapImageFontToLuoli(this, outline)) {
+        if (outline) {
+            ft->GetVTable()->DrawStringUnicode(ft, graphics, x + 1, y + 1, text, Color(0, 0, 0, color.mAlpha), clipRect);
+        }
+        ft->GetVTable()->DrawStringUnicode(ft, graphics, x, y, text, color, clipRect);
+        return;
+    }
+    old_Sexy_ImageFont_DrawStringUnicode(this, graphics, x, y, text, color, clipRect);
+}
+
+void Sexy::ImageFont::DrawStringExHook(Graphics *graphics, int x, int y, const pvzstl::string &text, const Color &color, const TRect<int> *clipRect, int *drawnRects, int *width) {
+    bool outline = false;
+    if (FreeTypeFont *ft = MapImageFontToLuoli(this, outline)) {
+        TRect<int> rect = (clipRect != nullptr) ? *clipRect : TRect<int>(-10000, -10000, 30000, 30000);
+        if (outline) {
+            ft->GetVTable()->DrawString(ft, graphics, x + 1, y + 1, text, Color(0, 0, 0, color.mAlpha), rect);
+        }
+        ft->GetVTable()->DrawString(ft, graphics, x, y, text, color, rect);
+        if (width != nullptr) {
+            *width = ft->GetVTable()->StringWidth(ft, text);
+        }
+        return;
+    }
+    old_Sexy_ImageFont_DrawStringEx(this, graphics, x, y, text, color, clipRect, drawnRects, width);
 }
