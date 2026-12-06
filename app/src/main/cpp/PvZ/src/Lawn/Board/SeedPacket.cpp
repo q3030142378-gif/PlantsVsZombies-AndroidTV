@@ -352,6 +352,17 @@ void DrawSeedPacket(Sexy::Graphics *g,
             // 紫卡背景BUG就是在这里修复的
             if (celToDraw == 2) {
                 TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDPACKET_LARGER, x, y, 0, 0, g->mScaleX * 0.5f, g->mScaleY * 0.5f);
+            } else if (celToDraw == 1) {
+                bool prevColorize = g->GetColorizeImages();
+                Color prevColor = g->GetColor();
+                Color purpleTint = prevColorize
+                    ? Color(prevColor.mRed * 222 / 255, prevColor.mGreen * 188 / 255, prevColor.mBlue, prevColor.mAlpha)
+                    : Color(222, 188, 255, 255);
+                g->SetColor(purpleTint);
+                g->SetColorizeImages(true);
+                TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDPACKET_LARGER, x, y, 0, 0, g->mScaleX * 0.5f, g->mScaleY * 0.5f);
+                g->SetColor(prevColor);
+                g->SetColorizeImages(prevColorize);
             } else {
                 TodDrawImageCelScaledF(g, Sexy::IMAGE_SEEDS, x, y, celToDraw, 0, g->mScaleX, g->mScaleY);
             }
