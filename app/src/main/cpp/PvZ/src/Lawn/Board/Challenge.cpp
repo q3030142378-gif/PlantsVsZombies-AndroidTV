@@ -993,7 +993,7 @@ void Challenge::UpdateConveyorBelt(int thePlayerIndex) {
                 if (aSeedBank->GetNumSeedsOnConveyorBelt() < 9) {
                     static constexpr SeedType kWorld65Seeds[] = {
                         SeedType::SEED_FLOWERPOT, SeedType::SEED_FLOWERPOT, SeedType::SEED_FLOWERPOT,
-                        SeedType::SEED_JALAPENO, SeedType::SEED_JALAPENO, SeedType::SEED_JALAPENO, SeedType::SEED_JALAPENO,
+                        SeedType::SEED_DOOMSHROOM, SeedType::SEED_DOOMSHROOM, SeedType::SEED_DOOMSHROOM, SeedType::SEED_DOOMSHROOM,
                         SeedType::SEED_MELONPULT, SeedType::SEED_MELONPULT,
                         SeedType::SEED_ICESHROOM, SeedType::SEED_ICESHROOM,
                         SeedType::SEED_TALLNUT, SeedType::SEED_TALLNUT,
