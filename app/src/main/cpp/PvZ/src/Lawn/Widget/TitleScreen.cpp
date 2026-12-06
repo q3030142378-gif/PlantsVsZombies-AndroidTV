@@ -75,7 +75,7 @@ void TitleScreen::Update() {
         // Logo 和视频只要有一个需要显示，就进入该阶段。
         if (mNeedPlayLogo || shouldPlayVideo) {
             // 不播放 Logo、只播放视频时，不需要额外等待 Logo 的 500 帧。
-            SwitchState(PopcapLogo_OR_IntroVideo, mNeedPlayLogo ? 300 : 0);
+            SwitchState(PopcapLogo_OR_IntroVideo, mNeedPlayLogo ? 500 : 0);
 
             mIntroVideoAge = 0;
             mVideoCompleted = false;
