@@ -1159,8 +1159,6 @@ void LawnApp::ShowAwardScreen(AwardType theAwardType) {
         AwardType aType = (wonLevel == 60) ? theAwardType : AwardType::AWARD_FORLEVEL;
         if (wonLevel == 59) {
             mPlayerInfo->mLevel = 50;
-        } else if (wonLevel == 54) {
-            mPlayerInfo->mLevel = 15;
         }
         old_LawnApp_ShowAwardScreen(this, aType);
         mPlayerInfo->mLevel = wonLevel + 1;
