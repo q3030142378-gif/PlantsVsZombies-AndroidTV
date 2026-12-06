@@ -73,7 +73,7 @@ void CutScene::Update() {
             old_CutScene_Update(this);
             mBoard->mLevel = realLevel;
             mApp->mPlayerInfo->mLevel = realLevel;
-            if (realLevel == 50 && mSeedChoosing) {
+            if ((realLevel == 50 || realLevel == 60) && mSeedChoosing) {
                 EndSeedChooser();
             }
             return;

@@ -11681,10 +11681,39 @@ void Zombie::BossSpawnContact() {
         } else if (mZombieAge < 12500) {
             aZombieType = aIsHardMode ? ZombieType::ZOMBIE_FOOTBALL : ZombieType::ZOMBIE_PAIL;
         } else {
-            const ZombieType *aZombieList = aIsHardMode ? gBossZombieListHard : gBossZombieList;
-            int aZombieTypeCount = aIsHardMode ? int(std::size(gBossZombieListHard)) : int(std::size(gBossZombieList));
+            static constexpr ZombieType gBossZombieListWorld6[] = {
+                ZombieType::ZOMBIE_TRAFFIC_CONE,
+                ZombieType::ZOMBIE_PAIL,
+                ZombieType::ZOMBIE_FOOTBALL,
+                ZombieType::ZOMBIE_POLEVAULTER,
+                ZombieType::ZOMBIE_JACK_IN_THE_BOX,
+                ZombieType::ZOMBIE_LADDER,
+                ZombieType::ZOMBIE_ZAMBONI,
+                ZombieType::ZOMBIE_CATAPULT,
+                ZombieType::ZOMBIE_POGO,
+                ZombieType::ZOMBIE_NEWSPAPER,
+                ZombieType::ZOMBIE_DOOR,
+                ZombieType::ZOMBIE_PEA_HEAD,
+                ZombieType::ZOMBIE_WALLNUT_HEAD,
+                ZombieType::ZOMBIE_JALAPENO_HEAD,
+                ZombieType::ZOMBIE_GATLING_HEAD,
+                ZombieType::ZOMBIE_SQUASH_HEAD,
+                ZombieType::ZOMBIE_TALLNUT_HEAD,
+                ZombieType::ZOMBIE_GIGA_FOOTBALL,
+                ZombieType::ZOMBIE_SUPER_FAN_IMP,
+                ZombieType::ZOMBIE_GIGA_POLEVAULTER,
+                ZombieType::ZOMBIE_SUNDAY_EDITION,
+                ZombieType::ZOMBIE_EXPLORER,
+                ZombieType::ZOMBIE_ZOMBLOB,
+                ZombieType::ZOMBIE_DOGWALKER,
+                ZombieType::ZOMBIE_GARGANTUAR,
+                ZombieType::ZOMBIE_GIGA_GARGANTUAR,
+            };
+            const bool isWorld6Boss = (!aIsHardMode && mApp->IsAdventureMode() && mBoard != nullptr && mBoard->mLevel == 60);
+            const ZombieType *aZombieList = isWorld6Boss ? gBossZombieListWorld6 : (aIsHardMode ? gBossZombieListHard : gBossZombieList);
+            int aZombieTypeCount = isWorld6Boss ? int(std::size(gBossZombieListWorld6)) : (aIsHardMode ? int(std::size(gBossZombieListHard)) : int(std::size(gBossZombieList)));
             if (mTargetRow == 0) {
-                aZombieTypeCount--;
+                aZombieTypeCount -= (isWorld6Boss ? 2 : 1);
             }
             aZombieType = aZombieList[Rand(aZombieTypeCount)];
         }

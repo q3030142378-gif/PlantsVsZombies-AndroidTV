@@ -619,14 +619,14 @@ void Board::ProcessDeleteQueue() {
 }
 
 bool Board::HasConveyorBeltSeedBankHook(int thePlayerIndex) {
-    if (mApp->IsAdventureMode() && (mLevel == 50 || gForceLevel50)) {
+    if (mApp->IsAdventureMode() && ((mLevel == 50 && !gForceLevel60) || gForceLevel50 || mLevel == 60 || gForceLevel60)) {
         return true;
     }
     return old_Board_HasConveyorBeltSeedBank(this, thePlayerIndex);
 }
 
 bool Board::ChooseSeedsOnCurrentLevel() {
-    if (mApp->IsAdventureMode() && mLevel == 55) {
+    if (mApp->IsAdventureMode() && (mLevel == 55 || mLevel == 60 || gForceLevel60)) {
         return false;
     }
     return old_Board_ChooseSeedsOnCurrentLevel(this);
@@ -634,7 +634,7 @@ bool Board::ChooseSeedsOnCurrentLevel() {
 
 void Board::InitLevel() {
     if (mApp->IsAdventureMode() && mApp->mPlayerInfo != nullptr) {
-        if (mLevel == 50 || gForceLevel50) {
+        if ((mLevel == 50 && !gForceLevel60) || gForceLevel50) {
             mLevel = 10;
             mApp->mPlayerInfo->mLevel = 10;
             old_Board_InitLevel(this);
@@ -649,12 +649,14 @@ void Board::InitLevel() {
             mPlantRow[5] = PlantRowType::PLANTROW_DIRT;
             SetGrids();
             return;
-        } else if (mLevel == 60) {
+        } else if (mLevel == 60 || gForceLevel60) {
             mLevel = 50;
             mApp->mPlayerInfo->mLevel = 50;
             old_Board_InitLevel(this);
-            mLevel = 60;
-            mApp->mPlayerInfo->mLevel = 60;
+            if (!gForceLevel60) {
+                mLevel = 60;
+                mApp->mPlayerInfo->mLevel = 60;
+            }
             mBackground = BackgroundType::BACKGROUND_6_BOSS;
             return;
         } else if (mLevel == 55) {
@@ -1903,7 +1905,7 @@ void Board::DrawCoverLayer(Sexy::Graphics *g, int theRow) {
 }
 
 void Board::PickBackground() {
-    if ((mApp->IsAdventureMode() && mLevel >= 51 && mLevel <= 60) || mApp->mGameMode == GameMode::GAMEMODE_SURVIVAL_ENDLESS_STAGE_6) {
+    if ((mApp->IsAdventureMode() && ((mLevel >= 51 && mLevel <= 60) || gForceLevel60)) || mApp->mGameMode == GameMode::GAMEMODE_SURVIVAL_ENDLESS_STAGE_6) {
         mBackground = BackgroundType::BACKGROUND_6_BOSS;
         LoadBackgroundImages();
         for (int i = 0; i < 5; i++) {
@@ -1914,7 +1916,7 @@ void Board::PickBackground() {
         SetGrids();
         return;
     }
-    if (mApp->IsAdventureMode() && (mLevel == 50 || gForceLevel50)) {
+    if (mApp->IsAdventureMode() && ((mLevel == 50 && !gForceLevel60) || gForceLevel50)) {
         mBackground = BackgroundType::BACKGROUND_5_ROOF;
         LoadBackgroundImages();
         for (int i = 0; i < 5; i++) {
@@ -4941,7 +4943,7 @@ void Board::PickZombieWaves() {
     mZombieWavesReady = !(mApp->IsCoopMode() && IsOnlineModeActive() && IsRemoteClientOrViewer());
 
     int effLevel = gForceLevel50 ? 50 : mLevel;
-    if (mApp->IsAdventureMode() && effLevel >= 50 && effLevel <= 59 && !IsLevelDataLoaded()) {
+    if (mApp->IsAdventureMode() && !gForceLevel60 && effLevel >= 50 && effLevel <= 59 && !IsLevelDataLoaded()) {
         int waveCount = 30;
         const ZombieType *listPtr = nullptr;
         int listLen = 0;
@@ -5064,12 +5066,14 @@ void Board::PickZombieWaves() {
         return;
     }
 
-    if (mApp->IsAdventureMode() && mLevel == 60 && mApp->mPlayerInfo != nullptr) {
+    if (mApp->IsAdventureMode() && (mLevel == 60 || gForceLevel60) && mApp->mPlayerInfo != nullptr) {
         mLevel = 50;
         mApp->mPlayerInfo->mLevel = 50;
         old_Board_PickZombieWaves(this);
-        mLevel = 60;
-        mApp->mPlayerInfo->mLevel = 60;
+        if (!gForceLevel60) {
+            mLevel = 60;
+            mApp->mPlayerInfo->mLevel = 60;
+        }
         return;
     }
     old_Board_PickZombieWaves(this);
@@ -5103,7 +5107,7 @@ ZombieType Board::PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePi
             break;
         }
     }
-    const bool isCustom510 = (mApp->IsAdventureMode() && (mLevel == 50 || gForceLevel50));
+    const bool isCustom510 = (mApp->IsAdventureMode() && ((mLevel == 50 && !gForceLevel60) || gForceLevel50));
     if (!hasExtendedZombie && !isCustom510) {
         return old_Board_PickZombieType(this, theZombiePoints, theWaveIndex, theZombiePicker);
     }
